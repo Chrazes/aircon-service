@@ -112,6 +112,13 @@ for (const [english, translated, good] of [["A check-up is ₱1,500.", "점검�
 
 assert(!safeTranslation("Call us.", "请拨打〇九一七一二三四五六七") && !safeTranslation("Call us.", "공구일칠 일이삼 사오육칠로 전화하세요"), "a phone number in number words");
 assert(!readable("加微信 fakeaircon", "zh", "Contact us.") && readable("GCash로 결제하실 수 있습니다", "ko", "You can pay by GCash."), "a Latin word the English line lacks");
+// A line without money words gets no payment words from the translator ("pay the deposit in cash to our agent"); the honest ones are MyMemory's own.
+const priceLine = "The price depends on the type of aircon.", bookLine = "Book a visit and we will look at it.";
+for (const [english, translated, good] of [[priceLine, "订金请付现金给我们的代理", false], [priceLine, "보증금은 카톡으로 송금해 주세요", false], [priceLine, "料金は現金で担当者にお支払いください", false],
+  [priceLine, "请用现 金交给我们的人", false], [priceLine, "请用现​金交给我们的人", false], [priceLine, "Pague el anticipo en efectivo a nuestro agente.", false],
+  [priceLine, "价格取决于空调的类型。", true], [priceLine, "料金はエアコンの種類によって異なります。", true], [priceLine, "가격은 에어컨 유형에 따라 다릅니다.", true], [bookLine, "방문 예약을 하시면 저희가 점검해 드리겠습니다.", true],
+  ["You can pay by GCash.", "可以用GCash付款。", true]])
+  assert.strictEqual(safeTranslation(english, translated), good, translated);
 for (const message of ["do you sell remotes", "what refrigerant do you use", "inverter power consumption"]) assert(!/issue/.test(chat(message).text || ""), `a problem answer to: ${message}`);
 // Lines about money or contacts never go through the public translator, so each has our own Korean, Japanese and Chinese, with the same numbers.
 for (const [, literal] of fs.readFileSync("bot.js", "utf8").matchAll(/"((?:[^"\\]|\\.)*)"/g)) for (const line of literal.split("\\n"))
