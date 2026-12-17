@@ -21,8 +21,10 @@ const numbersIn = s => (s.normalize("NFKC").match(/\p{Nd}+(?:[.,\s]\p{Nd}{3})*(?
 function safeTranslation(english, translated) {
   translated = translated.normalize("NFKC"); // ｅｖｉｌ．ｃｏｍ is evil.com
   const known = numbersIn(english), extra = numbersIn(translated).filter(n => !known.includes(n));
-  return extra.length <= 3 && extra.every(n => n <= 24) && !/https?:|www\.|@|\.[a-z]{2,}|[a-z\d]。[a-z]{2,}/i.test(translated);
+  return extra.length <= 3 && extra.every(n => n <= 24) && !/https?:|www\.|@|\.[a-z]{2,}|[a-z\d]。[a-z]{2,}/i.test(translated) && !SPELLED.test(translated);
 }
+const SPELLED = /(?:[〇零幺一二三四五六七八九两兩壹贰貳叁參肆伍陆陸柒捌玖][\s・、,，-]*){5}|(?:[공영일이삼사오육륙칠팔구][\s-]*){7}/u; // a phone number written in words: 〇九一七…
+const OURS_ONLY = /₱|gcash|bank|\bpay|reach us/i; // lines about money or contacts: our own translation (CHAT_TEXT in lang.js) or English, never the public translator's
 
 // What a message says about the job. It stays known for the rest of the chat and fills in the request form.
 const SERVICE_WORDS = [
@@ -105,17 +107,18 @@ function makeBot(C) {
 
     // what is wrong with the unit. shortcut: how common each issue is comes from general trade knowledge, until the owner confirms it.
     [/smell|odou?r|\bamoy|mabaho|\bbaho/, join(COMMON, CHECK), visit("Check-up")],
-    [/(leak|low|recharge|refill|karga|add|top.?up|how|need|kulang|out of).*fr[ei]+on|fr[ei]+on|refrigerant/, join(COMMON, CHECK), visit("Check-up")],
+    [/(leak|low|kulang|ubos|naubos|out of).{0,20}fr[ei]+on|fr[ei]+on.{0,20}(leak|low|kulang|ubos)/, join(COMMON, CHECK), visit("Check-up")],
     [/leak|drip|\btulo\b|tumutulo|tumatagas|\btagas|water|tubig/, join(COMMON, CHECK), visit("Check-up")],
     [/\b(not|\w+n't|isnt|doesnt|dont|wont|cant|no|never|less|barely) .{0,12}(cold|cool|chill)|warm|hot air|\b(hindi|di|ayaw|wala\w*|mahina) .{0,14}(lamig|lumalamig|lumamig|malamig)|mainit|umiinit|(humihina|humina|mahina|kulang).{0,8}lamig|\biced?\b|icing|frozen|freez|yelo/, join(COMMON, CHECK), visit("Check-up")],
     [/nois|\bloud|sounds? (weird|strange|bad|like)|(weird|strange|funny|making|buzzing).{0,14}sound|\bbuzz|vibrat|\bshak|rattl|ingay|tunog|umuuga|kalampag/, join(UNCOMMON, CHECK), visit("Check-up")],
-    [/\b(not|\w+n't|wont|cant|doesnt|dont|isnt|never) .{0,14}(turn|start|power|work|switch|mov|spin)|\b(ayaw|hindi|di) .{0,14}(bumukas|bumubukas|mabuksan|gumagana|gumana|umandar|umaandar|mag-?on|nag-?o-?on)|no power|walang power|\bdead\b|remote/, join(UNCOMMON, CHECK), visit("Check-up")],
-    [/(electric\w*|power|high\w*|current) bill|bill.{0,12}(high|mataas)|mataas.{0,12}bill|meralco|(mataas|malakas|lakas|taas).*kuryente|consum/, join(COMMON, CHECK), visit("Check-up")],
+    [/\b(not|\w+n't|wont|cant|doesnt|dont|isnt|never) .{0,14}(turn|start|power|work|switch|mov|spin)|\b(ayaw|hindi|di) .{0,14}(bumukas|bumubukas|mabuksan|gumagana|gumana|umandar|umaandar|mag-?on|nag-?o-?on)|no power|walang power|\bdead\b|remote.{0,14}\b(broken|dead|sira|ayaw)|\b(broken|dead|sira)\b.{0,10}remote/, join(UNCOMMON, CHECK), visit("Check-up")],
+    [/(electric\w*|power|high\w*|current) bill|bill.{0,12}(high|mataas)|mataas.{0,12}bill|meralco|(mataas|malakas|lakas|taas).*kuryente/, join(COMMON, CHECK), visit("Check-up")],
     [/\bcaus(e|es|ing)\b|sanhi|dahilan|^(?!.*(clean|linis|wash)).*\b(filter|coil|blower|drain|capacitor|compressor)/, CHECK, visit("Check-up")],
 
     // services
     [/how often|gaano kadalas|every (how many )?(month|year)|ilang buwan|kada ilang|kelan dapat|kailan dapat/, ["It depends on how many hours it runs and how dusty the place is. Ask us and we will suggest a schedule for your unit.",
       "Depende po kung ilang oras ito ginagamit at kung gaano kaalikabok ang lugar. Magtanong po sa amin at magmumungkahi kami ng schedule para sa unit ninyo."], quote("Cleaning")],
+    [wordsFor("Freon recharge"), ["We do freon recharges. Every job is quoted: tell us the type of aircon and we will send you a quote.", "Gumagawa po kami ng freon recharge. Naka-quote po ang bawat trabaho: sabihin po ninyo ang type ng aircon at padadalhan namin kayo ng quote."], quote("Freon recharge")],
     [wordsFor("Dismantling and relocation"), ["We take the unit down and set it up again in another room or at a new address in Metro Manila.", "Binabaklas po namin ang unit at ikinakabit ulit sa ibang kuwarto o sa bagong address sa Metro Manila."], quote("Dismantling and relocation")],
     [wordsFor("Installation"), ["We mount the unit and connect the copper tubing, the drain and the wiring. Installations need a down payment.", "Ikinakabit po namin ang unit at ikinokonekta ang copper tube, ang drain at ang wiring. Kailangan po ng down payment sa installation."], quote("Installation")],
     [wordsFor("Maintenance contract"), ["Maintenance contracts are scheduled cleaning and checks for homes, shops and buildings with several units.", "Ang maintenance contract po ay naka-schedule na cleaning at check para sa mga bahay, tindahan at building na maraming unit."], quote("Maintenance contract")],
@@ -172,4 +175,4 @@ function makeBot(C) {
   return { ctx, reply, sorry, contactText };
 }
 
-if (typeof module !== "undefined") module.exports = { makeBot, safeTranslation };
+if (typeof module !== "undefined") module.exports = { makeBot, safeTranslation, OURS_ONLY };

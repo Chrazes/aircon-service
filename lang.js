@@ -449,6 +449,53 @@ const CHAT_TEXT = {
     ja: "ブレーカーを落としてエアコンの電源を切り、点検が終わるまで入れないでください。",
     zh: "请关闭空调的断路器，在检查之前不要再打开。",
   },
+  // Lines about money and contacts: these never go to the public translator (OURS_ONLY in bot.js).
+  "A check-up is ₱1,500. We look at the unit, then tell you what is wrong and what the repair costs. If you go ahead, we take the ₱1,500 off the bill.": {
+    ko: "점검 비용은 ₱1,500입니다. 기기를 살펴본 뒤 무엇이 고장 났는지와 수리 비용을 알려 드립니다. 수리를 진행하시면 청구 금액에서 ₱1,500을 빼 드립니다.",
+    ja: "点検は₱1,500です。ユニットを確認したうえで、どこが悪いのかと修理費用をお知らせします。修理を進める場合は、請求額から₱1,500を差し引きます。",
+    zh: "检查费为₱1,500。我们会先查看空调，然后告诉您哪里出了问题以及维修费用。如果您决定维修，我们会从账单中扣除这₱1,500。",
+  },
+  "For a repair we start with a ₱1,500 check-up, and we take it off the bill if you go ahead.": {
+    ko: "수리는 ₱1,500의 점검부터 시작하며, 수리를 진행하시면 그 금액을 청구 금액에서 빼 드립니다.",
+    ja: "修理はまず₱1,500の点検から始めます。修理を進める場合は、その分を請求額から差し引きます。",
+    zh: "维修会先从₱1,500的检查开始；如果您决定维修，这笔费用会从账单中扣除。",
+  },
+  "You can reach us here:": { ko: "아래 연락처로 문의해 주세요:", ja: "こちらからご連絡いただけます：", zh: "您可以通过以下方式联系我们：" },
+  "A check-up is ₱1,500. If you have several units, please ask us for the total.": {
+    ko: "점검 비용은 ₱1,500입니다. 기기가 여러 대라면 총액을 문의해 주세요.",
+    ja: "点検は₱1,500です。複数台ある場合は、合計金額をお問い合わせください。",
+    zh: "检查费为₱1,500。如果您有多台空调，请向我们询问总价。",
+  },
+  "A check-up is ₱1,500. If you go ahead with the repair, we take it off the bill. If not, you pay only the ₱1,500.": {
+    ko: "점검 비용은 ₱1,500입니다. 수리를 진행하시면 청구 금액에서 빼 드립니다. 진행하지 않으시면 ₱1,500만 내시면 됩니다.",
+    ja: "点検は₱1,500です。修理を進める場合は、その分を請求額から差し引きます。進めない場合は、₱1,500のみのお支払いです。",
+    zh: "检查费为₱1,500。如果您决定维修，这笔费用会从账单中扣除；如果不维修，您只需支付₱1,500。",
+  },
+  "You can pay by GCash or bank transfer. New units and installations need a down payment.": {
+    ko: "GCash 또는 계좌 이체로 결제하실 수 있습니다. 새 기기와 설치에는 계약금이 필요합니다.",
+    ja: "お支払いはGCashまたは銀行振込でお願いします。新品の購入と取り付けには頭金が必要です。",
+    zh: "您可以通过GCash或银行转账付款。购买新机和安装需要支付定金。",
+  },
+  "We send the payment details ourselves. This chat never gives out a payment number.": {
+    ko: "결제 정보는 저희가 직접 보내 드립니다. 이 채팅에서는 결제 번호를 절대 알려 드리지 않습니다.",
+    ja: "お支払い先の情報は私たちから直接お送りします。このチャットでお支払い用の番号をお伝えすることはありません。",
+    zh: "付款信息由我们直接发送给您。本聊天绝不会提供付款账号。",
+  },
+  "We mount the unit and connect the copper tubing, the drain and the wiring. Installations need a down payment.": {
+    ko: "기기를 설치하고 동배관, 배수관, 배선을 연결해 드립니다. 설치에는 계약금이 필요합니다.",
+    ja: "ユニットを取り付け、銅管、ドレン、配線を接続します。取り付けには頭金が必要です。",
+    zh: "我们负责安装空调，并连接铜管、排水管和电线。安装需要支付定金。",
+  },
+  "Yes, we sell new aircon units with the manufacturer's factory warranty. New units need a down payment. Tell us the size of the room and we will send you a quote.": {
+    ko: "네, 제조사 보증이 포함된 새 에어컨을 판매합니다. 새 기기에는 계약금이 필요합니다. 방 크기를 알려 주시면 견적을 보내 드리겠습니다.",
+    ja: "はい、メーカー保証付きの新品エアコンを販売しています。新品には頭金が必要です。お部屋の広さを教えていただければ、お見積もりをお送りします。",
+    zh: "是的，我们出售带厂家保修的全新空调。购买新机需要支付定金。请告诉我们房间的大小，我们会把报价发给您。",
+  },
+  "We find the fault and quote the repair from the damage we see. It starts with a ₱1,500 check-up, and we take that off the bill if you go ahead.": {
+    ko: "고장 부분을 찾아 확인된 손상을 바탕으로 수리 견적을 드립니다. ₱1,500의 점검부터 시작하며, 수리를 진행하시면 그 금액을 청구 금액에서 빼 드립니다.",
+    ja: "故障箇所を見つけ、確認した損傷をもとに修理のお見積もりを出します。まず₱1,500の点検から始め、修理を進める場合はその分を請求額から差し引きます。",
+    zh: "我们会找出故障，并根据看到的损坏情况报出维修价格。维修先从₱1,500的检查开始；如果您决定维修，这笔费用会从账单中扣除。",
+  },
 };
 
 const ASK_LANGUAGE = { en: "What is your language?", fil: "Anong wika po ang gusto ninyo?", ko: "어떤 언어를 사용하시나요?", ja: "ご希望の言語は何ですか？", zh: "您使用哪种语言？" };
@@ -500,6 +547,8 @@ function writtenIn(message, japanese) {
 
 // The online translator sometimes returns scrambled letters ("‚±‚ê") for Korean, Japanese or Chinese. Such a text is not shown.
 const LETTERS = { ko: /\p{Script=Hangul}/u, ja: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u, zh: /\p{Script=Han}/u };
-const readable = (text, to) => !LETTERS[to.slice(0, 2)] || LETTERS[to.slice(0, 2)].test(text);
+// english: the line it translates. A Latin word it does not have ("WeChat fakeid") is not shown.
+const readable = (text, to, english = "") => !LETTERS[to.slice(0, 2)] || LETTERS[to.slice(0, 2)].test(text)
+  && (text.normalize("NFKC").match(/\p{Script=Latin}+/gu) || []).every(word => english.toLowerCase().includes(word.toLowerCase()));
 
 if (typeof module !== "undefined") module.exports = { LANGUAGES, TEXT, ASK_LANGUAGE, LANGUAGE_NAMES, languageAsked, writtenIn, readable, CHAT_TEXT }; // lets test.js check the translations

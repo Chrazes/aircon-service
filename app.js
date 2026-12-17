@@ -1,3 +1,4 @@
+if (top !== self) document.documentElement.hidden = true; // another site showing this page in a frame (clickjacking): show nothing. GitHub Pages cannot send frame-ancestors.
 const $ = id => document.getElementById(id);
 const form = $("request-form"), visitFields = $("visit-fields");
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).format(new Date()); // YYYY-MM-DD
@@ -6,7 +7,7 @@ const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).form
 
 let lang = "en";
 try { lang = localStorage.getItem("lang") || lang; } catch {} // the browser may have storage switched off
-if (!LANGUAGES[lang]) lang = "en";
+if (!Object.keys(LANGUAGES).includes(lang)) lang = "en"; // not LANGUAGES[lang]: "constructor" would pass
 let before = lang === "en" ? "" : "en"; // the language to go back to when a visitor tells the chat "switch back"
 const left = new Set(); // the languages the visitor switched away from: writing in one does not switch the website back to it
 const T = text => TEXT[text]?.[lang] || text; // a text that is not in lang.js stays as it is
@@ -162,9 +163,9 @@ async function translate(text, from, to) {
 // An answer, translated line by line (the translator only takes short texts). Contact details, and lines it cannot translate, stay as they are.
 const translateAnswer = async (text, to) => (await Promise.all(text.split("\n").map(async line => {
   const ours = CHAT_TEXT[line]?.[to.slice(0, 2)];
-  if (ours) return ours;
+  if (ours || OURS_ONLY.test(line)) return ours || line;
   const shown = !bot.contactText.split("\n").includes(line) && (await translate(line, "en", to))?.text;
-  return shown && safeTranslation(line, shown) && readable(shown, to) ? shown : line;
+  return shown && safeTranslation(line, shown) && readable(shown, to, line) ? shown : line;
 }))).join("\n");
 
 // question: the English behind one of the quick-question buttons, which needs no language guessing.

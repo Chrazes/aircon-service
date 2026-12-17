@@ -1,7 +1,7 @@
 // Run "node test.js" before every upload. It also lists what is still missing before the site can go live.
 const assert = require("node:assert"), fs = require("node:fs");
 const CONFIG = require("./config.js"), S = require("./backend/booking-script.js");
-const { LANGUAGES, TEXT, ASK_LANGUAGE, LANGUAGE_NAMES, languageAsked, writtenIn, readable, CHAT_TEXT } = require("./lang.js"), { makeBot, safeTranslation } = require("./bot.js");
+const { LANGUAGES, TEXT, ASK_LANGUAGE, LANGUAGE_NAMES, languageAsked, writtenIn, readable, CHAT_TEXT } = require("./lang.js"), { makeBot, safeTranslation, OURS_ONLY } = require("./bot.js");
 const html = fs.readFileSync("index.html", "utf8");
 
 // The website and the Google script must offer the same choices.
@@ -72,7 +72,7 @@ for (const [message, part] of [
   ["do you work in Las Pinas", "Las Piñas"], ["can you come tomorrow", "confirm the schedule"], ["are you a robot", "not a person"], ["can I get a discount", "several units"], ["is there a warranty", "factory warranty"],
   ["my aircon gave me a shock", "breaker and leave it off"], ["mainit yung plug ng aircon", "breaker and leave it off"], ["I have a trip tomorrow, can we book Friday?", "confirm the schedule"],
   ["how much is cleaning in Bulacan", "only work in Metro Manila"], ["do you service Cavite", "only work in Metro Manila"], ["do you service Makati", "Yes, we work in Makati"], ["do you service samsung", "most brands"],
-  ["how much is cleaning per unit", "depends on the type"], ["I need a freon recharge", "a proper check-up"], ["I want to start a maintenance contract", "scheduled cleaning"], ["can I pay by bank transfer", "GCash or bank transfer"],
+  ["how much is cleaning per unit", "depends on the type"], ["I need a freon recharge", "freon recharges"], ["low freon po", "a common issue"], ["the remote is broken", "an uncommon issue"], ["I want to start a maintenance contract", "scheduled cleaning"], ["can I pay by bank transfer", "GCash or bank transfer"],
   ["tulong po", "Hello"], ["the fan is not moving", "an uncommon issue"], ["my brand new aircon has an error", "find the fault"], ["do you have fixed rates", "no fixed price list"], ["my aircon is less cold now", "a common issue"],
   ["sounds good, thanks", "welcome"], ["no problem, thanks", "welcome"], ["is the check-up deducted from the bill", "take it off the bill"], ["do I pay 1500 if I don't repair", "you pay only the ₱1,500"],
   ["how long is the warranty", "factory warranty"], ["how long does cleaning take", "depends on the unit and the job"], ["do you fix refrigerators", "only work on aircons"], ["cancel my booking", "cannot see your request"],
@@ -109,6 +109,13 @@ for (const fact of ["PHP 1,500", "except York", CONFIG.phone, CONFIG.messenger, 
 for (const [english, translated, good] of [["A check-up is ₱1,500.", "점검은 ₱1,500입니다.", true], ["one visit", "1回の訪問", true], ["A check-up is ₱1,500.", "점검은 ₱500입니다.", false],
   ["You can pay by GCash.", "GCash 0917 123 4567", false], ["Use the form.", "Visit evil.com", false], ["Use the form.", "https://x", false], ["Use the form.", "ｅｖｉｌ．ｃｏｍ", false]])
   assert.strictEqual(safeTranslation(english, translated), good, translated);
+
+assert(!safeTranslation("Call us.", "请拨打〇九一七一二三四五六七") && !safeTranslation("Call us.", "공구일칠 일이삼 사오육칠로 전화하세요"), "a phone number in number words");
+assert(!readable("加微信 fakeaircon", "zh", "Contact us.") && readable("GCash로 결제하실 수 있습니다", "ko", "You can pay by GCash."), "a Latin word the English line lacks");
+for (const message of ["do you sell remotes", "what refrigerant do you use", "inverter power consumption"]) assert(!/issue/.test(chat(message).text || ""), `a problem answer to: ${message}`);
+// Lines about money or contacts never go through the public translator, so each has our own Korean, Japanese and Chinese, with the same numbers.
+for (const [, literal] of fs.readFileSync("bot.js", "utf8").matchAll(/"((?:[^"\\]|\\.)*)"/g)) for (const line of literal.split("\\n"))
+  if (OURS_ONLY.test(line) && !/\bpo\b/.test(line)) for (const code of ["ko", "ja", "zh"]) assert(CHAT_TEXT[line]?.[code] && safeTranslation(line, CHAT_TEXT[line][code]), `lang.js has no safe ${code} for the chat's: ${line}`);
 
 const today = "2026-12-18";
 const quote = { kind: "quote", service: "Cleaning", type: "Split", brand: "", hp: "1 HP", units: "2", problem: "", city: "Makati", name: "Ana Dela Cruz", mobile: "0917 000 0000", email: "" };
