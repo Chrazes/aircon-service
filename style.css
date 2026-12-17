@@ -68,7 +68,7 @@ section:not(.hero) { padding-block: clamp(64px, 9vw, 120px); }
 .top nav a { padding-block: 12px; text-decoration: none; font-weight: 500; }
 .top nav a:hover { text-decoration: underline; text-decoration-color: var(--copper); text-decoration-thickness: 2px; }
 .top .btn { min-height: 44px; padding-block: 8px; }
-#lang { min-height: 44px; padding: 8px 10px; border: 1.5px solid #7d8f95; border-radius: 4px; background: var(--white); color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+#lang { min-height: 44px; padding: 8px 10px 8px 38px; border: 1.5px solid #7d8f95; border-radius: 4px; background: var(--white) url(images/globe.svg) 10px center / 20px no-repeat; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
 #lang:hover { border-color: var(--ink); }
 :lang(ko), :lang(ja), :lang(zh) { --tight: 0; }
 :lang(ko) { word-break: keep-all; } /* Korean breaks between words, not inside them */
@@ -184,9 +184,11 @@ footer a { display: inline-block; padding-block: 10px; color: #fff; }
 #chat-log .bot { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); }
 #chat-log .me { align-self: flex-end; background: var(--petrol); color: #fff; }
 #chat-log .btn { display: flex; min-height: 44px; margin-top: 10px; padding: 6px 14px; line-height: 1.3; text-align: center; white-space: normal; }
+#chat-log [lang], #chat-hello-open [lang] { display: block; }
+#chat-log .languages { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 #chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
-#chat-chips button { min-height: 36px; padding: 4px 12px; border: 1.5px solid #7d8f95; border-radius: 4px; background: none; color: var(--ink); font: inherit; font-size: .9375rem; cursor: pointer; }
-#chat-chips button:hover { border-color: var(--ink); }
+#chat-chips button, .languages button { min-height: 36px; padding: 4px 12px; border: 1.5px solid #7d8f95; border-radius: 4px; background: none; color: var(--ink); font: inherit; font-size: .9375rem; cursor: pointer; }
+#chat-chips button:hover, .languages button:hover { border-color: var(--ink); }
 #chat-form { display: flex; gap: 8px; padding: 10px 14px 14px; border-top: 1px solid var(--line); }
 #chat-form input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1.5px solid #7d8f95; border-radius: 4px; background: #fff; color: var(--ink); font: inherit; }
 #chat-form input::placeholder { color: var(--muted); opacity: 1; }

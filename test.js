@@ -1,7 +1,7 @@
 // Run "node test.js" before every upload. It also lists what is still missing before the site can go live.
 const assert = require("node:assert"), fs = require("node:fs");
 const CONFIG = require("./config.js"), S = require("./backend/booking-script.js");
-const { LANGUAGES, TEXT } = require("./lang.js"), { makeBot, safeTranslation } = require("./bot.js");
+const { LANGUAGES, TEXT, ASK_LANGUAGE, LANGUAGE_NAMES, languageAsked, writtenIn, readable, CHAT_TEXT } = require("./lang.js"), { makeBot, safeTranslation } = require("./bot.js");
 const html = fs.readFileSync("index.html", "utf8");
 
 // The website and the Google script must offer the same choices.
@@ -46,22 +46,46 @@ for (const [text, all] of Object.entries(TEXT)) for (const code of Object.keys(L
   assert(safeTranslation(text, all[code]) && kept(text).split(",").every(part => all[code].includes(part)), `${code} changes a number or a name in: ${text}`);
 }
 
+// The chat asks for the visitor's language: in every language of the menu, and it understands the answer.
+assert.deepStrictEqual([Object.keys(ASK_LANGUAGE), Object.keys(LANGUAGE_NAMES)], [Object.keys(LANGUAGES), Object.keys(LANGUAGES)]);
+for (const [message, code] of [
+  ...Object.entries(LANGUAGES).map(([code, name]) => [name, code]), // the buttons under the question
+  ["English please", "en"], ["No, switch it back to English", "en"], ["Korean to English", "en"], ["switch to Japanese from Korean", "ja"], ["I am Korean", "ko"], ["Tagalog po", "fil"], ["pakipalit sa Ingles", "en"],
+  ["영어", "en"], ["영어로 바꿔 주세요", "en"], ["한국어로 해주세요", "ko"], ["영어 가능한가요?", "en"], ["英語", "en"], ["英語に戻してください", "en"], ["日本語でお願いします", "ja"], ["英語に変えてくれませんか", "en"],
+  ["英文", "en"], ["请换回英文", "en"], ["能不能换成英文", "en"], ["我说中文", "zh"], ["普通話", "zh"], ["Mag-Tagalog tayo", "fil"], ["I'd like English", "en"],
+  ["English, no Korean", "en"], ["No Korean", ""], ["한국어 말고 영어로", "en"], ["日本語がわからないので英語にしてください", "en"], ["不要中文，要英文", "en"], ["change to English from the Korean version", "en"],
+  ["switch back", "en"], ["ibalik mo po", "en"], ["원래대로 돌려주세요", "en"], ["元に戻して", "en"], ["换回来", "en"], // without a name: the language before this one
+  ["change language", "ask"], ["언어 변경", "ask"], ["Ibang wika", "ask"], ["他の言語はありますか？", "ask"], ["请问怎么换语言？", "ask"], ["Spanish", "other"], ["Español", "other"],
+  ["do you have a Japanese brand", ""], ["is your staff Korean", ""], ["I do not speak English", ""], ["영어 못해요", ""], ["英語は話せません", ""], ["我不会说英文", ""], ["how much", ""], ["hapon po", ""], ["ok", ""], ["영어 주소 주세요", ""], ["我要英文地址", ""], ["돈 돌려주세요", ""], ["get back to me", ""], ["", ""],
+]) assert.strictEqual(languageAsked(message, "en"), code, `language asked for in: ${message}`);
+assert.strictEqual(languageAsked("go back", ""), ""); // nothing to switch back to
+for (const [message, japanese, code] of [["안녕하세요", false, "ko"], ["inverter type 설치 얼마예요?", false, "ko"], ["こんにちは", false, "ja"], ["料金", true, "ja"], ["多少钱", false, "zh"], ["how much", false, ""], ["My name is 王伟, are you open on Sunday?", false, ""], ["مرحبا", false, ""]])
+  assert.strictEqual(writtenIn(message, japanese), code, `language of: ${message}`);
+for (const [text, to, good] of [["흔한 문제입니다.", "ko", true], ["点検", "ja", true], ["这是", "zh-CN", true], ["C'est courant.", "fr", true], ["‚±‚ê‚ÍA‹ÆŠE", "ja", false]]) assert.strictEqual(readable(text, to), good, text);
+
 // The chat: a message, and a part of the answer it must give. "-" means it must say it does not know.
 const chat = (message, fil = false, C = CONFIG) => { const bot = makeBot(C); bot.ctx.fil = fil; return { bot, ...bot.reply(message) }; };
 for (const [message, part] of [
-  ["there is a burning smell", "breaker and leave it off"], ["the breaker keeps tripping", "breaker and leave it off"], ["aircon isn’t cold", "filters or coils"], ["it won't turn on", "control board"],
-  ["water dripping inside", "drain line"], ["it's very noisy", "loose panel"], ["how much is cleaning", "depends on the type"], ["how much is a repair", "₱1,500"], ["how much", "no fixed price list"],
-  ["do you service york", "do not service York"], ["how do I pay", "GCash or bank transfer"], ["what is your gcash number", "never gives out a payment number"], ["do you go to cavite", "only work in Metro Manila"],
+  ["there is a burning smell", "breaker and leave it off"], ["the breaker keeps tripping", "an uncommon issue"], ["aircon isn’t cold", "a common issue"], ["it won't turn on", "an uncommon issue"],
+  ["water dripping inside", "a common issue"], ["it's very noisy", "an uncommon issue"], ["how much is cleaning", "depends on the type"], ["how much is a repair", "₱1,500"], ["how much", "no fixed price list"],
+  ["do you service york", "do not service York"], ["can you clean the filter", "We wash the filters"], ["how do I pay", "GCash or bank transfer"], ["what is your gcash number", "never gives out a payment number"], ["do you go to cavite", "only work in Metro Manila"],
   ["do you work in Las Pinas", "Las Piñas"], ["can you come tomorrow", "confirm the schedule"], ["are you a robot", "not a person"], ["can I get a discount", "several units"], ["is there a warranty", "factory warranty"],
   ["my aircon gave me a shock", "breaker and leave it off"], ["mainit yung plug ng aircon", "breaker and leave it off"], ["I have a trip tomorrow, can we book Friday?", "confirm the schedule"],
   ["how much is cleaning in Bulacan", "only work in Metro Manila"], ["do you service Cavite", "only work in Metro Manila"], ["do you service Makati", "Yes, we work in Makati"], ["do you service samsung", "most brands"],
-  ["how much is cleaning per unit", "depends on the type"], ["I need a freon recharge", "low freon"], ["I want to start a maintenance contract", "scheduled cleaning"], ["can I pay by bank transfer", "GCash or bank transfer"],
-  ["tulong po", "Hello"], ["the fan is not moving", "control board"], ["my brand new aircon has an error", "find the fault"], ["do you have fixed rates", "no fixed price list"], ["my aircon is less cold now", "filters or coils"],
+  ["how much is cleaning per unit", "depends on the type"], ["I need a freon recharge", "a proper check-up"], ["I want to start a maintenance contract", "scheduled cleaning"], ["can I pay by bank transfer", "GCash or bank transfer"],
+  ["tulong po", "Hello"], ["the fan is not moving", "an uncommon issue"], ["my brand new aircon has an error", "find the fault"], ["do you have fixed rates", "no fixed price list"], ["my aircon is less cold now", "a common issue"],
   ["sounds good, thanks", "welcome"], ["no problem, thanks", "welcome"], ["is the check-up deducted from the bill", "take it off the bill"], ["do I pay 1500 if I don't repair", "you pay only the ₱1,500"],
   ["how long is the warranty", "factory warranty"], ["how long does cleaning take", "depends on the unit and the job"], ["do you fix refrigerators", "only work on aircons"], ["cancel my booking", "cannot see your request"],
   ["I bought it on shopee", "ask us about that one directly"], ["how often should I clean it", "depends"], ["good morning", "Hello"], ["no", "here if you need"], ["what is the capital of France", "-"],
 ]) assert.ok(part === "-" ? !chat(message).text : chat(message).text?.includes(part), `chat, "${message}": ${chat(message).text}`);
-assert(chat("hindi po lumalamig aircon namin", true).text.includes("marumi ang filter"));
+assert(chat("hindi po lumalamig aircon namin", true).text.includes("Common po ang issue"));
+// About a problem it only says how common it is and to book a check-up, never what may be causing it.
+for (const message of ["there is a burning smell", "the breaker keeps tripping", "it smells bad", "low on freon", "why is water leaking", "not cold", "noisy", "it won't turn on", "high electric bill", "what is the cause", "is it the filter?"]) for (const fil of [false, true]) {
+  const { text, ask } = chat(message, fil);
+  if (!fil) for (const line of text.split("\n")) for (const code of ["ko", "ja", "zh"]) assert(readable(CHAT_TEXT[line]?.[code] || "", code), `lang.js has no ${code} for the chat's: ${line}`);
+  assert(/check-up|ma-check/.test(text) && ask.kind === "visit", `no check-up offered for: ${message}`);
+  assert(!/filter|coil|drain|leak|panel|blower|motor|wiring|remote|board|dirty|marumi|barado|cleaning/i.test(text), `a cause in the answer to: ${message}`);
+}
 const job = chat("magkano po palinis ng 3 units split type 1.5hp qc", true).ask;
 assert.deepStrictEqual(job, { service: "Cleaning", type: "Split", city: "Quezon City", hp: "1.5 HP", units: "3", kind: "quote" });
 for (const [field, list] of [["service", "services"], ["type", "types"], ["city", "cities"], ["hp", "horsepower"]]) assert(CONFIG[list].includes(job[field]));
@@ -76,6 +100,10 @@ assert(chat("talk to a person", false, { ...CONFIG, phone: "0917 000 0000" }).te
 const answers = fs.readFileSync("bot.js", "utf8").split("const ANSWERS = [")[1].split("const cityAnswer")[0];
 assert.deepStrictEqual([...new Set(answers.match(/₱[\d,]+/g))], ["₱1,500"]);
 assert(!/https?:|www\.|\d{4}/.test(answers.replace(/₱1,500/g, "")));
+
+// llms.txt tells ChatGPT and other AIs about the business: the same fee and contact details, and nothing about causes (the owner's wish).
+const llms = fs.readFileSync("llms.txt", "utf8");
+for (const fact of ["PHP 1,500", "except York", CONFIG.phone, CONFIG.messenger, CONFIG.email, ...CONFIG.types.filter(type => type !== "Not sure").map(type => type.toLowerCase())]) assert(llms.toLowerCase().includes(fact.toLowerCase()), `llms.txt lacks: ${fact}`);
 
 // What the online translator may not change.
 for (const [english, translated, good] of [["A check-up is ₱1,500.", "점검은 ₱1,500입니다.", true], ["one visit", "1回の訪問", true], ["A check-up is ₱1,500.", "점검은 ₱500입니다.", false],
@@ -140,7 +168,7 @@ console.error = error;
 
 console.log("All checks pass.");
 const missing = [
-  html.includes("Business name") && "the business name (replace \"Business name\" in index.html, privacy.html, 404.html and backend/booking-script.js)",
+  html.includes("Business name") && "the business name (replace \"Business name\" in index.html, privacy.html, 404.html, llms.txt and backend/booking-script.js)",
   !CONFIG.phone && "a phone number", !CONFIG.messenger && "the Facebook page", !CONFIG.email && "an email address", !CONFIG.bookingEndpoint && "the Google script's web address",
 ].filter(Boolean);
 if (missing.length) console.log(`NOT READY TO GO LIVE. Still missing:\n- ${missing.join("\n- ")}`);

@@ -7,6 +7,8 @@ const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).form
 let lang = "en";
 try { lang = localStorage.getItem("lang") || lang; } catch {} // the browser may have storage switched off
 if (!LANGUAGES[lang]) lang = "en";
+let before = lang === "en" ? "" : "en"; // the language to go back to when a visitor tells the chat "switch back"
+const left = new Set(); // the languages the visitor switched away from: writing in one does not switch the website back to it
 const T = text => TEXT[text]?.[lang] || text; // a text that is not in lang.js stays as it is
 
 // The texts written in index.html, with its alt texts, labels and hints. The English is remembered, so the page can switch back.
@@ -159,12 +161,21 @@ async function translate(text, from, to) {
 }
 // An answer, translated line by line (the translator only takes short texts). Contact details, and lines it cannot translate, stay as they are.
 const translateAnswer = async (text, to) => (await Promise.all(text.split("\n").map(async line => {
+  const ours = CHAT_TEXT[line]?.[to.slice(0, 2)];
+  if (ours) return ours;
   const shown = !bot.contactText.split("\n").includes(line) && (await translate(line, "en", to))?.text;
-  return shown && safeTranslation(line, shown) ? shown : line;
+  return shown && safeTranslation(line, shown) && readable(shown, to) ? shown : line;
 }))).join("\n");
 
 // question: the English behind one of the quick-question buttons, which needs no language guessing.
 async function answer(text, question) {
+  if (!question) {
+    const asked = languageAsked(text, before), written = writtenIn(text, lang === "ja" || navigator.language.startsWith("ja"));
+    if (asked === "ask") return askLanguage();
+    if (asked === "other") return void (say(T("This website does not have that language, but you can write to me in it. I will answer through an online translator."), "bot").lang = lang);
+    if (asked) return switchWebsite(asked, true);
+    if (written && written !== lang && !left.has(written)) switchWebsite(written); // then the message is answered too
+  }
   let out, p, translator = true; // translator: false when it has just failed, so the answer is not sent to it as well
   if (question) out = bot.reply(question) || bot.sorry();
   else {
@@ -217,12 +228,50 @@ const hello = () => T("Hello! What is your aircon doing?");
 const welcome = () => [hello(), "", T("Tell me the problem, or ask about our services, costs or a visit. I can fill in the request form for you."), "",
   T("You can write in any language. Other languages go through an online translator.")].join("\n");
 
+// The question in every language, one line each.
+const languageQuestion = () => Object.entries(ASK_LANGUAGE).map(([code, text]) => {
+  const line = document.createElement("span");
+  line.lang = code;
+  line.textContent = text;
+  return line;
+});
+// The question with a button for each language. A button is sent as the visitor's answer.
+function askLanguage() {
+  const p = say("", "bot"), buttons = document.createElement("span");
+  buttons.className = "languages";
+  buttons.setAttribute("role", "group");
+  buttons.setAttribute("aria-label", ASK_LANGUAGE[lang]);
+  for (const [code, name] of Object.entries(LANGUAGES)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.lang = code;
+    button.textContent = name;
+    button.onclick = () => ask(name);
+    buttons.append(button);
+  }
+  p.append(...languageQuestion(), buttons);
+  log.scrollTop = log.scrollHeight; // the buttons in view
+}
+// Switches the whole website from the chat, and says how to switch back.
+function switchWebsite(code, asked) {
+  setLanguage(code);
+  say(T("This website is now in English. To change it, tell me the language you want, or use the language icon at the top of the page.") + (asked ? "\n" + T("How can I help you?") : ""), "bot").lang = lang;
+}
+// The first messages. Until the visitor writes, they are said again in a newly picked language.
+function greet() {
+  if (log.querySelector(".me")) return;
+  log.replaceChildren();
+  if (lang === "en") askLanguage(); // a visitor whose language is remembered is not asked again
+  say(welcome(), "bot").lang = lang;
+  log.scrollTop = 0;
+}
+
 function toggleChat(open, focus = true) {
   const was = !$("chat").hidden;
   $("chat").hidden = !open;
   $("chat-hello").hidden = true; // the greeting on phones has done its job
   $("chat-toggle").setAttribute("aria-expanded", open);
-  if (open && !log.children.length) say(welcome(), "bot");
+  if (open && !log.children.length) greet();
   if (focus && open !== was) (open ? $("chat-input") : $("chat-toggle")).focus();
 }
 $("chat-toggle").onclick = () => toggleChat($("chat").hidden);
@@ -236,7 +285,8 @@ $("chat-hello-close").onclick = () => { $("chat-hello").hidden = true; $("chat-t
 // ---- language menu ----
 
 function setLanguage(code) {
-  lang = code;
+  if (code !== lang) { before = lang; left.add(lang); }
+  lang = $("lang").value = code;
   try { localStorage.setItem("lang", lang); } catch {} // remembered for the next visit
   document.documentElement.lang = lang;
   // The chat follows the page: Taglish answers on the Filipino page, answers through the translator on the others.
@@ -246,11 +296,10 @@ function setLanguage(code) {
   for (const [field] of lists) for (const option of form[field].options) if (option.value) option.textContent = T(option.value);
   renderContacts();
   update();
-  $("chat-hello-open").textContent = hello();
-  if (log.children.length === 1) log.firstChild.textContent = welcome(); // only the greeting so far: say it in the new language
+  $("chat-hello-open").replaceChildren(...(lang === "en" ? languageQuestion() : [hello()]));
+  if (log.children.length) greet();
 }
 $("lang").append(...Object.entries(LANGUAGES).map(([code, name]) => new Option(name, code)));
-$("lang").value = lang;
 $("lang").onchange = e => setLanguage(e.target.value);
 setLanguage(lang);
 

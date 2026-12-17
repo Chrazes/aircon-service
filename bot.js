@@ -1,6 +1,7 @@
 // The chat's answers: fixed replies picked by the words in a message, no AI. It understands English, Tagalog, Taglish and chat shorthand
 // ("hm po", "ayaw lumamig"), and answers in Taglish when the customer writes in Tagalog. The page part of the chat is in app.js.
 // It only says what the website says. What it does not know, it passes on to the owner.
+// It never says what may be causing a problem (the owner's wish): only how common the problem is, and to book a check-up.
 
 const channelsOf = C => [
   C.phone && ["Call or text", C.phone, `tel:${C.phone.replace(/[^\d+]/g, "")}`],
@@ -68,13 +69,19 @@ function makeBot(C) {
     "Naka-quote po ang bawat trabaho, kaya wala kaming fixed na price list. Ikuwento po ninyo ang tungkol sa unit at padadalhan namin kayo ng quote.\nSa repair po, nagsisimula kami sa ₱1,500 na check-up, at ibinabawas namin ito sa bill kung itutuloy ninyo."];
   const reachUs = contactText ? ["You can reach us here:\n" + contactText, "Pwede po ninyo kaming ma-contact dito:\n" + contactText]
     : ["Please send us a message with the form on this page. We will get back to you.", "Mag-message po kayo sa amin gamit ang form sa page na ito. Sasagutin po namin kayo."];
+  const CHECK = ["To know exactly what is wrong, the unit needs a proper check-up. Book a visit and we will look at it.",
+    "Para malaman ang totoong sira, kailangan pong ma-check nang maayos ang unit. Mag-book po ng visit at titingnan namin."];
+  const COMMON = ["This is a common issue.", "Common po ang issue na ito."], UNCOMMON = ["This is an uncommon issue.", "Hindi po gaanong common ang issue na ito."], RARE = ["This is a rare issue.", "Bihira po ang issue na ito."];
+  const SWITCH_OFF = ["Please switch the aircon off at the breaker and leave it off until it is checked.", "Patayin po muna ang aircon sa breaker, at huwag buksan hanggang hindi pa nache-check."];
+  const join = (...parts) => [0, 1].map(i => parts.map(part => part[i]).join("\n")); // [English, Taglish]
   const visit = service => ({ kind: "visit", ...(service && { service }) }), quote = service => ({ kind: "quote", ...(service && { service }) });
 
   // Each line: [words in the message, [the answer in English, the answer in Taglish] or a function that gives them, what the button under it fills in].
   // The first line that matches wins, so danger comes first and general words come last.
   const ANSWERS = [
-    [/burn|smok|spark|\bfire\b|sunog|usok|\btrip(s|ped|ping)\b|nagti-?trip|^(?!.*(install|kabit|how much|magkano)).*breaker|grounded|nakuryente|short.?circuit|\bshock|sumabog|pumutok|explo|melt|(mainit|\bhot|natunaw|umiinit).{0,14}(plug|wire|cord|outlet|saksakan)|delikado|(safe|ligtas).{0,14}(use|run|turn|gamitin|buksan)/,
-      ["Please switch the aircon off at the breaker and leave it off until it is checked.", "Patayin po muna ang aircon sa breaker, at huwag buksan hanggang hindi pa nache-check."], visit("Check-up")],
+    [/burn|smok|spark|\bfire\b|sunog|usok|grounded|nakuryente|short.?circuit|\bshock|sumabog|pumutok|explo|melt|(mainit|\bhot|natunaw|umiinit).{0,14}(plug|wire|cord|outlet|saksakan)|delikado|(safe|ligtas).{0,14}(use|run|turn|gamitin|buksan)/,
+      join(SWITCH_OFF, RARE, CHECK), visit("Check-up")],
+    [/\btrip(s|ped|ping)\b|nagti-?trip|^(?!.*(install|kabit|how much|magkano)).*breaker/, join(SWITCH_OFF, UNCOMMON, CHECK), visit("Check-up")],
     [/\byork\b/, ["Sorry, we do not service York. We work on most other brands.", "Pasensya na po, hindi kami nagse-service ng York. Karamihan po ng ibang brand ay ginagawa namin."]],
     [/refrigerator|\bfridge|\bref\b(?! ?(no|num|#))|freezer|washing machine|dryer|electric fan|bentilador|water heater|\btv\b/, ["We only work on aircons. For anything else, please ask us directly.", "Aircon lang po ang ginagawa namin. Sa iba pang gamit, itanong po sa amin mismo."]],
     [/cavite|laguna|bulacan|batangas|pampanga|antipolo|\brizal\b(?! (ave|st|park))|bacoor|imus|dasma|tagaytay|baguio|cebu|davao|iloilo|quezon province|province|probinsya/, ["Sorry, we only work in Metro Manila.", "Pasensya na po, sa Metro Manila lang kami."]],
@@ -96,21 +103,15 @@ function makeBot(C) {
         "GCash o bank transfer po ang bayad. Kailangan po ng down payment sa bagong unit at installation.\nKami po mismo ang magpapadala ng payment details. Hindi po nagbibigay ng payment number ang chat na ito."]],
     [/how ?much|hw much|ma?g\s?ka?n[ou]|\bhm\b|pri[cz]e|\brates?\b|\bcosts?\b|presyo|singil|\bfees?\b|\bcharges?\b|bayad/, price, () => PRICES[ctx.known.service] === FEE ? visit() : quote()],
 
-    // what is wrong with the unit
-    [/smell|odou?r|\bamoy|mabaho|\bbaho/, ["A musty smell often comes from a dirty filter, coil or drain, so a cleaning is the first step. If it smells burnt, switch the aircon off at the breaker.",
-      "Madalas pong galing sa maruming filter, coil o drain ang mabahong amoy, kaya cleaning ang unang hakbang. Kung amoy sunog, patayin po ang aircon sa breaker."], visit("Cleaning")],
-    [/(leak|low|recharge|refill|karga|add|top.?up|how|need|kulang|out of).*fr[ei]+on|fr[ei]+on|refrigerant/, ["An aircon does not use up its freon, so low freon often means a leak. We check the lines for a leak first, then refill the refrigerant your unit takes.",
-      "Hindi po nauubos ang freon ng aircon, kaya kapag kulang na, madalas ay may leak. Tsine-check po muna namin ang mga linya kung may leak, tapos kinakargahan ng refrigerant na para sa unit ninyo."], quote("Freon recharge")],
-    [/leak|drip|\btulo\b|tumutulo|tumatagas|\btagas|water|tubig/, ["The drain line is often clogged, or a dirty coil has iced over and is melting. A cleaning usually comes first.",
-      "Madalas pong barado ang drain line, o nagyelo ang maruming coil at natutunaw. Cleaning po ang karaniwang unang ginagawa."], visit("Cleaning")],
-    [/\b(not|\w+n't|isnt|doesnt|dont|wont|cant|no|never|less|barely) .{0,12}(cold|cool|chill)|warm|hot air|\b(hindi|di|ayaw|wala\w*|mahina) .{0,14}(lamig|lumalamig|lumamig|malamig)|mainit|umiinit|(humihina|humina|mahina|kulang).{0,8}lamig|\biced?\b|icing|frozen|freez|yelo/,
-      ["Usually the filters or coils are dirty. It can also be low freon, and that often means a leak. A check-up finds the real cause.", "Madalas pong marumi ang filter o coil. Pwede ring kulang sa freon, at madalas may leak kapag ganoon. Sa check-up po malalaman ang totoong sanhi."], visit("Check-up")],
-    [/nois|\bloud|sounds? (weird|strange|bad|like)|(weird|strange|funny|making|buzzing).{0,14}sound|\bbuzz|vibrat|\bshak|rattl|ingay|tunog|umuuga|kalampag/, ["It is often a loose panel, a dirty blower, or a fan motor that is wearing out. A check-up finds the real cause.",
-      "Madalas po itong maluwag na panel, maruming blower, o fan motor na pasira na. Sa check-up po malalaman ang totoong sanhi."], visit("Check-up")],
-    [/\b(not|\w+n't|wont|cant|doesnt|dont|isnt|never) .{0,14}(turn|start|power|work|switch|mov|spin)|\b(ayaw|hindi|di) .{0,14}(bumukas|bumubukas|mabuksan|gumagana|gumana|umandar|umaandar|mag-?on|nag-?o-?on)|no power|walang power|\bdead\b|remote/,
-      ["It can be the breaker, the remote, the wiring or the control board. We find the fault, then quote the repair.", "Pwede pong ang breaker, ang remote, ang wiring o ang control board. Hahanapin po namin ang sira, tapos iko-quote ang repair."], visit("Repair")],
-    [/(electric\w*|power|high\w*|current) bill|bill.{0,12}(high|mataas)|mataas.{0,12}bill|meralco|(mataas|malakas|lakas|taas).*kuryente|consum/, ["Dirty filters and coils make an aircon work harder, and that uses more electricity. A cleaning is a good first step.",
-      "Mas hirap pong gumana ang aircon kapag marumi ang filter at coil, kaya mas malakas sa kuryente. Magandang unang hakbang po ang cleaning."], quote("Cleaning")],
+    // what is wrong with the unit. shortcut: how common each issue is comes from general trade knowledge, until the owner confirms it.
+    [/smell|odou?r|\bamoy|mabaho|\bbaho/, join(COMMON, CHECK), visit("Check-up")],
+    [/(leak|low|recharge|refill|karga|add|top.?up|how|need|kulang|out of).*fr[ei]+on|fr[ei]+on|refrigerant/, join(COMMON, CHECK), visit("Check-up")],
+    [/leak|drip|\btulo\b|tumutulo|tumatagas|\btagas|water|tubig/, join(COMMON, CHECK), visit("Check-up")],
+    [/\b(not|\w+n't|isnt|doesnt|dont|wont|cant|no|never|less|barely) .{0,12}(cold|cool|chill)|warm|hot air|\b(hindi|di|ayaw|wala\w*|mahina) .{0,14}(lamig|lumalamig|lumamig|malamig)|mainit|umiinit|(humihina|humina|mahina|kulang).{0,8}lamig|\biced?\b|icing|frozen|freez|yelo/, join(COMMON, CHECK), visit("Check-up")],
+    [/nois|\bloud|sounds? (weird|strange|bad|like)|(weird|strange|funny|making|buzzing).{0,14}sound|\bbuzz|vibrat|\bshak|rattl|ingay|tunog|umuuga|kalampag/, join(UNCOMMON, CHECK), visit("Check-up")],
+    [/\b(not|\w+n't|wont|cant|doesnt|dont|isnt|never) .{0,14}(turn|start|power|work|switch|mov|spin)|\b(ayaw|hindi|di) .{0,14}(bumukas|bumubukas|mabuksan|gumagana|gumana|umandar|umaandar|mag-?on|nag-?o-?on)|no power|walang power|\bdead\b|remote/, join(UNCOMMON, CHECK), visit("Check-up")],
+    [/(electric\w*|power|high\w*|current) bill|bill.{0,12}(high|mataas)|mataas.{0,12}bill|meralco|(mataas|malakas|lakas|taas).*kuryente|consum/, join(COMMON, CHECK), visit("Check-up")],
+    [/\bcaus(e|es|ing)\b|sanhi|dahilan|^(?!.*(clean|linis|wash)).*\b(filter|coil|blower|drain|capacitor|compressor)/, CHECK, visit("Check-up")],
 
     // services
     [/how often|gaano kadalas|every (how many )?(month|year)|ilang buwan|kada ilang|kelan dapat|kailan dapat/, ["It depends on how many hours it runs and how dusty the place is. Ask us and we will suggest a schedule for your unit.",
