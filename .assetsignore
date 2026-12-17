@@ -1,0 +1,6 @@
+# Files Cloudflare should not publish on the site (hidden files, the Google script, tests and notes).
+.*
+wrangler.jsonc
+backend
+test.js
+*.md

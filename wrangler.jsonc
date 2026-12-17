@@ -1,0 +1,6 @@
+// How Cloudflare publishes this site. Add "routes" once the web address is bought.
+{
+  "name": "aircon-website", // must match the project's name in the Cloudflare dashboard
+  "compatibility_date": "2026-12-18",
+  "assets": { "directory": "./", "not_found_handling": "404-page" }
+}

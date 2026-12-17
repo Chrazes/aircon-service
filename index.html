@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security policy: only this site's own files may load. Requests may only go to the owner's Google script and to the chat's translator. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com https://api.mymemory.translated.net; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aircon cleaning, repair and installation in Metro Manila | Business name</title>
+<meta name="description" content="Aircon cleaning, repair, freon recharge, installation and relocation for homes and businesses in Metro Manila. ₱1,500 check-up, deducted from the repair bill.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aircon cleaning, repair and installation in Metro Manila">
+<meta property="og:description" content="For homes and businesses. Ask for a quote or a visit.">
+<meta property="og:image" content="images/share.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#main">Business name</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#types">Types</a>
+      <a href="#problems">Problems</a>
+      <a href="#costs">Costs</a>
+    </nav>
+    <select id="lang" aria-label="Language"></select>
+    <a class="btn" href="#request" data-kind="quote">Get a quote</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-photo">
+      <img src="images/hero.webp" width="1344" height="756" fetchpriority="high" alt="White split-type aircon on a plain wall above an armchair in a condo living room">
+    </div>
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Aircon cleaning, repair and installation in Metro Manila</h1>
+        <p>We bring the cool back to homes and businesses.</p>
+        <div class="actions">
+          <a class="btn" href="#request" data-kind="quote">Get a quote</a>
+          <a class="btn outline" href="#request" data-kind="visit">Request a visit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap services">
+      <div class="services-side">
+        <h2>Aircon services for homes and businesses</h2>
+        <p class="lead">Pick what the unit needs. Not sure? <a href="#request" data-kind="visit" data-service="Check-up">Ask for a check-&NoBreak;up</a>.</p>
+        <img src="images/gauges.webp" width="864" height="1152" loading="lazy" alt="Pressure gauges with red, blue and yellow hoses beside a coil of copper tubing and a wrench">
+      </div>
+      <ul class="service-list">
+        <li><a href="#request" data-service="Cleaning"><h3>Cleaning</h3><p>We wash the filters, coils and blower, and flush the drain line so water runs out.</p></a></li>
+        <li><a href="#request" data-service="Repair"><h3>Repair</h3><p>We find the fault and quote the repair from the damage we see.</p></a></li>
+        <li><a href="#request" data-service="Freon recharge"><h3>Freon recharge</h3><p>We check the lines for a leak, then refill the refrigerant your unit takes.</p></a></li>
+        <li><a href="#request" data-service="Installation"><h3>Installation</h3><p>We mount the unit and connect the copper tubing, the drain and the wiring.</p></a></li>
+        <li><a href="#request" data-service="Dismantling and relocation"><h3>Dismantling and relocation</h3><p>We take the unit down and set it up again in another room or at a new address in Metro Manila.</p></a></li>
+        <li><a href="#request" data-service="Maintenance contract"><h3>Maintenance contracts</h3><p>Scheduled cleaning and checks for homes, shops and buildings with several units.</p></a></li>
+        <li><a href="#request" data-service="Buying a unit"><h3>Units for sale</h3><p>New aircon units with the manufacturer’s factory warranty.</p></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="types" class="white">
+    <div class="wrap">
+      <h2>Aircon types we handle</h2>
+      <p class="lead">We work on most brands, except York. Choose the one that looks like yours.</p>
+      <ul class="types">
+        <li><a href="#request" data-type="Window"><img src="images/window.webp" width="960" height="720" loading="lazy" alt="Window aircon set in a bedroom wall beside a jalousie window"><h3>Window</h3><p>One box set through a wall or window.</p></a></li>
+        <li><a href="#request" data-type="Split"><img src="images/split.webp" width="960" height="720" loading="lazy" alt="Split-type aircon high on a bedroom wall above a wooden wardrobe"><h3>Split</h3><p>A slim unit high on the wall, with a second unit outside.</p></a></li>
+        <li><a href="#request" data-type="Inverter"><img src="images/inverter.webp" width="960" height="720" loading="lazy" alt="Outdoor aircon unit on wall brackets on a condo balcony"><h3>Inverter</h3><p>Often a split type. Look for the word “inverter” on the unit or its label.</p></a></li>
+        <li><a href="#request" data-type="Cassette"><img src="images/cassette.webp" width="960" height="720" loading="lazy" alt="Square cassette aircon in the ceiling of a small cafe"><h3>Cassette</h3><p>A square panel in the ceiling that blows on four sides.</p></a></li>
+        <li><a href="#request" data-type="Floor-mounted"><img src="images/floor.webp" width="960" height="720" loading="lazy" alt="Tall floor-standing aircon in the corner of an office reception"><h3>Floor-mounted</h3><p>A cabinet on the floor, common in offices and halls.</p></a></li>
+        <li><a href="#request" data-type="Ducted"><img src="images/ducted.webp" width="960" height="720" loading="lazy" alt="Long air vents set flush in the ceiling of a meeting room"><h3>Ducted</h3><p>Hidden above the ceiling. You only see the vents.</p></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problems" class="dark">
+    <div class="wrap">
+      <h2>Common aircon problems</h2>
+      <p class="lead">These are the usual causes. A check-&NoBreak;up finds the real one.</p>
+      <ul class="problems">
+        <li><h3>Water dripping indoors</h3><p>The drain line is often clogged, or a dirty coil has iced over and is melting.</p><a href="#request" data-service="Cleaning">Ask for cleaning</a></li>
+        <li><h3>Blowing but not cold</h3><p>Usually dirty filters or coils. It can also be low freon, and that often means a leak.</p><a href="#request" data-service="Check-up">Ask for a check-&NoBreak;up</a></li>
+        <li><h3>Noisy or shaking</h3><p>Often a loose panel, a dirty blower, or a fan motor that is wearing out.</p><a href="#request" data-service="Check-up">Ask for a check-&NoBreak;up</a></li>
+        <li><h3>Will not turn on</h3><p>It can be the breaker, the remote, the wiring or the control board.</p><a href="#request" data-service="Repair">Ask for a repair</a></li>
+      </ul>
+      <p class="safety">Burning smell, sparks, or a breaker that keeps tripping? Switch the aircon off at the breaker and leave it off until it is checked.</p>
+    </div>
+  </section>
+
+  <section id="costs">
+    <div class="wrap">
+      <h2>What a job costs</h2>
+      <p class="lead">Every job is quoted. A cleaning depends on the type of aircon. A repair depends on the damage, so it starts with a check-&NoBreak;up.</p>
+      <ol class="steps">
+        <li><strong>₱1,500</strong><h3>Check-up</h3><p>We visit and look at the unit.</p></li>
+        <li><strong>Your quote</strong><h3>Repair price</h3><p>We tell you what is wrong and what the repair costs. You decide.</p></li>
+        <li><strong>−₱1,500</strong><h3>Off the repair bill</h3><p>If you go ahead, we deduct the check-&NoBreak;up fee. If not, you pay only the ₱1,500.</p></li>
+      </ol>
+      <dl class="terms">
+        <div><dt>Several units</dt><dd>We give a discount when there are several units in one visit.</dd></div>
+        <div><dt>Buying or installing</dt><dd>New units and installations need a down payment.</dd></div>
+        <div><dt>How to pay</dt><dd>GCash or bank transfer.</dd></div>
+        <div><dt>Warranty</dt><dd>Units we sell carry the manufacturer’s factory warranty.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="request" class="ice">
+    <div class="wrap request">
+      <div>
+        <h2>Ask for a quote or a visit</h2>
+        <p class="lead">The more you tell us about the unit, the closer the quote.</p>
+        <ul class="contacts"></ul>
+      </div>
+      <form id="request-form">
+        <fieldset class="kind">
+          <legend>What would you like?</legend>
+          <label><input type="radio" name="kind" value="quote" checked> <span>A quote</span></label>
+          <label><input type="radio" name="kind" value="visit"> <span>A visit</span></label>
+        </fieldset>
+        <div class="fields">
+          <label>Service <select name="service" required aria-describedby="fee-note"><option value="">Choose a service</option></select></label>
+          <label>Aircon type <select name="type" required><option value="">Choose a type</option></select></label>
+          <p id="fee-note" class="note" role="status"></p>
+          <label>Brand (optional; we do not service York) <input name="brand" maxlength="40" autocomplete="off"></label>
+          <label>Horsepower <select name="hp"></select></label>
+          <label>Number of units <input type="number" name="units" min="1" max="200" value="1" required inputmode="numeric"></label>
+          <label>City <select name="city" required autocomplete="address-level2"><option value="">Choose a city</option></select></label>
+          <label class="wide">What is wrong, or what do you want done? (optional) <textarea name="problem" rows="3" maxlength="500"></textarea></label>
+        </div>
+        <fieldset id="visit-fields" class="fields" hidden disabled>
+          <legend>Where and when</legend>
+          <label class="wide">Address <input name="address" required maxlength="120" autocomplete="street-address"></label>
+          <label>Floor or unit number (optional) <input name="floor" maxlength="20" autocomplete="off"></label>
+          <label>Preferred date <input type="date" name="date" required></label>
+          <label>Preferred time <select name="time"></select></label>
+        </fieldset>
+        <div class="fields">
+          <label>Your name <input name="name" required pattern=".*\p{L}.*" maxlength="60" autocomplete="name"></label>
+          <label>Mobile number <input type="tel" name="mobile" required maxlength="20" pattern="\+?[ \(\)\-]*([0-9][ \(\)\-]*){8,13}" title="0917 000 0000, +63 917 000 0000" autocomplete="tel"></label>
+          <label class="wide">Email (optional) <input type="email" name="email" maxlength="100" autocomplete="email"></label>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+        <button class="btn" id="submit" type="submit">Request a quote</button>
+        <p class="small">This is a request. We confirm the price and the schedule with you first. We use your details only for this request. <a href="privacy.html">Privacy</a></p>
+
+        <div id="sent" class="result" tabindex="-1" hidden>
+          <h3>We have your request</h3>
+          <p>We will contact you on the mobile number you gave.</p>
+        </div>
+        <div id="by-hand" class="result" tabindex="-1" hidden>
+          <h3 id="by-hand-title"></h3>
+          <p id="by-hand-lead"></p>
+          <pre id="by-hand-text"></pre>
+          <div class="actions">
+            <a class="btn" id="by-messenger" target="_blank" rel="noopener">Send on Messenger</a>
+            <a class="btn outline" id="by-text">Send a text</a>
+            <a class="btn outline" id="by-email">Send an email</a>
+            <button class="btn outline" id="by-copy" type="button">Copy the request</button>
+          </div>
+          <p id="copied" class="small" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="images/outdoor.webp" width="1344" height="756" loading="lazy" alt="Outdoor aircon units on the side of a condo building in the morning">
+  <div class="wrap">
+    <div>
+      <p class="logo">Business name</p>
+      <p>Aircon service for homes and businesses in Metro Manila.</p>
+    </div>
+    <ul class="contacts"></ul>
+    <p class="small"><a href="privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<div id="chat-hello" hidden>
+  <button type="button" id="chat-hello-open"></button>
+  <button type="button" id="chat-hello-close" aria-label="Dismiss greeting">×</button>
+</div>
+<button id="chat-toggle" class="btn" type="button" aria-expanded="false" aria-controls="chat">Chat</button>
+<div id="chat" role="dialog" aria-label="Chat with our auto-reply helper" hidden>
+  <div class="chat-head"><span>Aircon helper (auto-reply)</span> <button type="button" id="chat-close" aria-label="Close chat">×</button></div>
+  <div id="chat-log" role="log" aria-live="polite" aria-label="Chat messages" tabindex="0"></div>
+  <div id="chat-chips">
+    <button type="button" data-q="My aircon is not cold">Not cold</button>
+    <button type="button" data-q="My aircon is leaking water">Leaking water</button>
+    <button type="button" data-q="How much does it cost?">Costs</button>
+    <button type="button" data-q="What services do you offer?">Services</button>
+    <button type="button" data-q="How can I contact you?">Contact</button>
+  </div>
+  <form id="chat-form">
+    <input id="chat-input" aria-label="Your question" placeholder="e.g. split type not cold, Makati" maxlength="300" autocomplete="off">
+    <button class="btn" type="submit">Send</button>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script src="lang.js"></script>
+<script src="bot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
