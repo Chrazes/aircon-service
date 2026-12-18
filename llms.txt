@@ -1,4 +1,4 @@
-# Business name
+# Greenglobe Envirotech Inc.
 
 > Aircon cleaning, repair, freon recharge, installation and relocation for homes and businesses anywhere in Metro Manila, Philippines. It also sells new units and offers maintenance contracts.
 
@@ -17,11 +17,13 @@
 
 ## Prices, in Philippine pesos
 - Every job is quoted
-- Check-up: PHP 1,500, taken off the bill if the customer goes ahead with the repair
-- Discount when there are several units in one visit
+- Check-up: PHP 1,500 for a regular aircon, taken off the bill if the customer goes ahead with the repair
+- VRF and chilled-water systems cost more and are quoted
+- Check-up is PHP 1,000 instead of PHP 1,500 for customers who tell friends and family about the business and send proof, like a screenshot
 - New units and installations need a down payment
 - Payment by GCash or bank transfer
 
 ## Good to know
+- Call or text: +63 977 831 1118
 - Customers ask for a quote or a visit with the form on the website
 - The website is in English, Filipino, Korean, Japanese and Chinese

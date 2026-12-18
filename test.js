@@ -33,7 +33,7 @@ for (const [field, value, good] of [["name", "Niño", true], ["name", "   ", fal
 const app = fs.readFileSync("app.js", "utf8"), script = fs.readFileSync("backend/booking-script.js", "utf8");
 const body = html.split("<body>")[1].replace(/<script[\s\S]*?<\/script>/g, "").replace(/&NoBreak;/g, "");
 const needed = new Set([
-  ...[...body.matchAll(/>([^<>]+)</g)].map(m => m[1].trim()).filter(t => t && !/^(Business name|×|−?₱1,500)$/.test(t)),
+  ...[...body.matchAll(/>([^<>]+)</g)].map(m => m[1].trim()).filter(t => t && !/^(Business name|Greenglobe Envirotech Inc\.|×|−?₱1,500)$/.test(t)),
   ...[...body.matchAll(/ (?:alt|aria-label|placeholder|data-q)="([^"]+)"/g)].map(m => m[1]),
   ...CONFIG.services, ...CONFIG.types, ...CONFIG.times, ...CONFIG.horsepower.filter(t => !/^[\d.]+ HP$/.test(t)), "Call or text", "Messenger", "Email",
   ...[...app.matchAll(/\bT\("([^"]+)"\)/g), ...app.matchAll(/showByHand\(r, "([^"]+)"|title = "([^"]+)"/g), ...script.matchAll(/error: "([^"]+)"/g)].map(m => m[1] || m[2]),
@@ -69,7 +69,7 @@ for (const [message, part] of [
   ["there is a burning smell", "breaker and leave it off"], ["the breaker keeps tripping", "an uncommon issue"], ["aircon isn’t cold", "a common issue"], ["it won't turn on", "an uncommon issue"],
   ["water dripping inside", "a common issue"], ["it's very noisy", "an uncommon issue"], ["how much is cleaning", "depends on the type"], ["how much is a repair", "₱1,500"], ["how much", "no fixed price list"],
   ["do you service york", "do not service York"], ["can you clean the filter", "We wash the filters"], ["how do I pay", "GCash or bank transfer"], ["what is your gcash number", "never gives out a payment number"], ["do you go to cavite", "only work in Metro Manila"],
-  ["do you work in Las Pinas", "Las Piñas"], ["can you come tomorrow", "confirm the schedule"], ["are you a robot", "not a person"], ["can I get a discount", "several units"], ["is there a warranty", "factory warranty"],
+  ["do you work in Las Pinas", "Las Piñas"], ["can you come tomorrow", "confirm the schedule"], ["are you a robot", "not a person"], ["can I get a discount", "₱1,000 instead of ₱1,500"], ["is there a warranty", "factory warranty"],
   ["my aircon gave me a shock", "breaker and leave it off"], ["mainit yung plug ng aircon", "breaker and leave it off"], ["I have a trip tomorrow, can we book Friday?", "confirm the schedule"],
   ["how much is cleaning in Bulacan", "only work in Metro Manila"], ["do you service Cavite", "only work in Metro Manila"], ["do you service Makati", "Yes, we work in Makati"], ["do you service samsung", "most brands"],
   ["how much is cleaning per unit", "depends on the type"], ["I need a freon recharge", "freon recharges"], ["low freon po", "a common issue"], ["the remote is broken", "an uncommon issue"], ["I want to start a maintenance contract", "scheduled cleaning"], ["can I pay by bank transfer", "GCash or bank transfer"],
@@ -92,13 +92,13 @@ for (const [message, hp] of [["1 1/2 hp split", "1.5 HP"], ["12 hp ducted", "3 H
 assert(!chat("can I pay by bank transfer").bot.ctx.known.service);
 const { bot } = chat("not cold"); // "yes" after an offer opens the form with what is known
 assert.strictEqual(bot.reply("yes").ask.service, "Check-up");
-assert(chat("talk to a person").text.includes("the form on this page")); // no contact details yet: the form
+assert(chat("talk to a person", false, { ...CONFIG, phone: "", messenger: "", email: "" }).text.includes("the form on this page")); // no contact details: the form
 assert(chat("talk to a person", false, { ...CONFIG, phone: "0917 000 0000" }).text.includes("Call or text: 0917 000 0000"));
 
 // The only price the chat knows is the check-up fee, and it gives out no link or number of its own.
 const answers = fs.readFileSync("bot.js", "utf8").split("const ANSWERS = [")[1].split("const cityAnswer")[0];
-assert.deepStrictEqual([...new Set(answers.match(/₱[\d,]+/g))], ["₱1,500"]);
-assert(!/https?:|www\.|\d{4}/.test(answers.replace(/₱1,500/g, "")));
+assert.deepStrictEqual([...new Set(answers.match(/₱[\d,]+/g))].sort(), ["₱1,000", "₱1,500"]); // the check-up, and with a referral
+assert(!/https?:|www\.|\d{4}/.test(answers.replace(/₱1,[05]00/g, "")));
 
 // llms.txt tells ChatGPT and other AIs about the business: the same fee and contact details, and nothing about causes (the owner's wish).
 const llms = fs.readFileSync("llms.txt", "utf8");
@@ -194,6 +194,6 @@ console.error = error;
 console.log("All checks pass.");
 const missing = [
   html.includes("Business name") && "the business name (replace \"Business name\" in index.html, privacy.html, 404.html, llms.txt and backend/booking-script.js)",
-  !CONFIG.phone && "a phone number", !CONFIG.messenger && "the Facebook page", !CONFIG.email && "an email address", !CONFIG.bookingEndpoint && "the Google script's web address",
+  !CONFIG.phone && "a phone number", !CONFIG.email && "an email address", !CONFIG.bookingEndpoint && "the Google script's web address",
 ].filter(Boolean);
 if (missing.length) console.log(`NOT READY TO GO LIVE. Still missing:\n- ${missing.join("\n- ")}`);

@@ -1,7 +1,7 @@
 // The only file to edit for everyday changes. Change a value, save, upload again.
 const CONFIG = {
   // Contact details. Leave one as "" and the website hides it.
-  phone: "",     // "+63 9XX XXX XXXX", for calls and texts
+  phone: "+63 977 831 1118", // for calls and texts
   messenger: "", // the part after facebook.com/ in the page's link
   email: "",
 

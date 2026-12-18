@@ -5,7 +5,7 @@
 // Setup: paste this whole file into Apps Script, run "setup" once, then Deploy > New deployment > Web app
 // (Execute as: Me, Who has access: Anyone), and put the web address in the website's config.js as bookingEndpoint.
 
-const COMPANY = "Business name";
+const COMPANY = "Greenglobe Envirotech Inc.";
 
 // These must match the website's config.js: "node test.js" fails if they differ.
 const SERVICES = ["Check-up", "Cleaning", "Repair", "Freon recharge", "Installation", "Dismantling and relocation", "Maintenance contract", "Buying a unit"];

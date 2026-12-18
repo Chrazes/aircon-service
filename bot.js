@@ -70,12 +70,14 @@ function makeBot(C) {
     return { ...now, any: said.length > 0 };
   }
 
-  const FEE = ["A check-up is ₱1,500. We look at the unit, then tell you what is wrong and what the repair costs. If you go ahead, we take the ₱1,500 off the bill.",
-    "₱1,500 po ang check-up. Titingnan namin ang unit, tapos sasabihin namin kung ano ang sira at magkano ang repair. Kung itutuloy ninyo, ibabawas namin ang ₱1,500 sa bill."];
+  const REGULAR = ["The ₱1,500 check-up is for regular aircons. VRF and chilled-water systems cost more, so we quote them.",
+    "Para po sa regular na aircon ang ₱1,500 na check-up. Mas mahal po ang VRF at chilled-water system, kaya kino-quote namin ang mga iyon."];
+  const FEE = ["A check-up is ₱1,500. We look at the unit, then tell you what is wrong and what the repair costs. If you go ahead, we take the ₱1,500 off the bill.\n" + REGULAR[0],
+    "₱1,500 po ang check-up. Titingnan namin ang unit, tapos sasabihin namin kung ano ang sira at magkano ang repair. Kung itutuloy ninyo, ibabawas namin ang ₱1,500 sa bill.\n" + REGULAR[1]];
   const PRICES = {
     "Check-up": FEE, "Repair": FEE,
-    "Cleaning": ["The price of a cleaning depends on the type of aircon. Tell us the type and how many units, and we will send you a quote. We give a discount when there are several units in one visit.",
-      "Depende po sa type ng aircon ang presyo ng cleaning. Sabihin po ninyo ang type at kung ilang unit, at padadalhan namin kayo ng quote. May discount po kapag maraming unit sa isang visit."],
+    "Cleaning": ["The price of a cleaning depends on the type of aircon. Tell us the type and how many units, and we will send you a quote.",
+      "Depende po sa type ng aircon ang presyo ng cleaning. Sabihin po ninyo ang type at kung ilang unit, at padadalhan namin kayo ng quote."],
   };
   const price = () => PRICES[ctx.known.service] || [
     "Every job is quoted, so we have no fixed price list. Tell us about the unit and we will send you a quote.\nFor a repair we start with a ₱1,500 check-up, and we take it off the bill if you go ahead.",
@@ -110,7 +112,9 @@ function makeBot(C) {
     [/second.?hand|2nd.?hand|\bused (unit|aircon)|trade.?in|(buy|bibili|binibili|bumibili).*(old|luma|sira)/, ["We sell new units. For used or old units, please ask us directly.", "Bagong unit po ang binebenta namin. Para sa luma o second-hand na unit, itanong po sa amin mismo."]],
     [/are you (a |an )?(bot|ai|robot|human|real|person)|\bbot\b|robot|chat ?gpt|tao (ka|ba|po)/,
       ["I am an auto-reply helper, not a person. I can answer common questions and fill in the request form for you.", "Auto-reply helper lang po ako, hindi tao. Kaya ko pong sumagot sa mga karaniwang tanong at punan ang request form para sa inyo."]],
-    [/discount|\bpromo|tawad|\bless\b(?! (cold|cool))|bulk/, ["We give a discount when there are several units in one visit.", "May discount po kapag maraming unit sa isang visit."], quote()],
+    [/\bvrf\b|chiller|chilled|central(ized)? (air|aircon|ac|system)/, join(REGULAR, ["Tell us about the system and we will send you a quote.", "Ikuwento po ninyo ang tungkol sa system at padadalhan namin kayo ng quote."]), quote("Check-up")],
+    [/\brefer|recommend|\bfriends?\b|kaibigan|screenshot|\bproof\b|patunay/, ["Tell your friends and family about us and send us proof, like a screenshot. Your check-up is then ₱1,000 instead of ₱1,500.", "I-share po ninyo kami sa mga kaibigan at pamilya, at padalhan kami ng proof, tulad ng screenshot. ₱1,000 na lang po ang check-up ninyo imbes na ₱1,500."], visit("Check-up")],
+    [/discount|\bpromo|tawad|\bless\b(?! (cold|cool))|bulk/, ["Tell your friends and family about us and send us proof, like a screenshot. Your check-up is then ₱1,000 instead of ₱1,500.", "I-share po ninyo kami sa mga kaibigan at pamilya, at padalhan kami ng proof, tulad ng screenshot. ₱1,000 na lang po ang check-up ninyo imbes na ₱1,500."], quote()],
     [/\bpay|payment|gcash|g-cash|\bmaya\b|down ?payment|\bdp\b|deposit|bank|\bcash\b|credit card|installment|hulog|(paano|pano|saan).*bayad|mag-?bayad|bayaran/,
       ["You can pay by GCash or bank transfer. New units and installations need a down payment.\nWe send the payment details ourselves. This chat never gives out a payment number.",
         "GCash o bank transfer po ang bayad. Kailangan po ng down payment sa bagong unit at installation.\nKami po mismo ang magpapadala ng payment details. Hindi po nagbibigay ng payment number ang chat na ito."]],

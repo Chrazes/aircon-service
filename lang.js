@@ -194,12 +194,19 @@ const TEXT = {
     ja: "修理をご依頼の場合は点検料を差し引きます。ご依頼されない場合は、₱1,500のみお支払いいただきます。",
     zh: "如果您决定维修，我们会扣除检查费。如果不修，您只需支付₱1,500。",
   },
-  "Several units": { fil: "Maraming unit", ko: "여러 대", ja: "複数台", zh: "多台" },
-  "We give a discount when there are several units in one visit.": {
-    fil: "May discount kapag maraming unit ang gagawin sa isang pagbisita.",
-    ko: "한 번 방문에 여러 대를 작업하면 할인해 드립니다.",
-    ja: "1回の訪問で複数台の場合は割引いたします。",
-    zh: "一次上门处理多台时，我们提供折扣。",
+  "VRF and chilled-water": { fil: "VRF at chilled-water", ko: "VRF·칠러 시스템", ja: "VRF・チラー", zh: "VRF和冷水机组" },
+  "The ₱1,500 check-up is for regular aircons. VRF and chilled-water systems cost more, so we quote them.": {
+    fil: "Para sa regular na aircon ang ₱1,500 na check-up. Mas mahal ang VRF at chilled-water system, kaya kino-quote namin ang mga ito.",
+    ko: "₱1,500 점검은 일반 에어컨 기준입니다. VRF와 칠러(냉수식) 시스템은 비용이 더 들어 별도로 견적을 드립니다.",
+    ja: "₱1,500の点検は一般的なエアコンの料金です。VRFやチラー（冷水式）システムは費用が高くなるため、個別にお見積もりします。",
+    zh: "₱1,500的检查费适用于普通空调。VRF和冷水机组系统费用更高，我们会单独报价。",
+  },
+  "Tell a friend": { fil: "I-share sa kaibigan", ko: "지인 추천", ja: "お友だち紹介", zh: "推荐亲友" },
+  "Tell your friends and family about us and send us proof, like a screenshot. Your check-up is then ₱1,000 instead of ₱1,500.": {
+    fil: "Ikuwento ninyo kami sa mga kaibigan at pamilya, at padalhan kami ng patunay, tulad ng screenshot. ₱1,000 na lang ang check-up ninyo imbes na ₱1,500.",
+    ko: "친구와 가족에게 저희를 소개하고 스크린샷 등 증빙을 보내 주세요. 그러면 점검비가 ₱1,500 대신 ₱1,000입니다.",
+    ja: "ご友人やご家族に私たちを紹介し、スクリーンショットなどの証明をお送りください。点検料が₱1,500ではなく₱1,000になります。",
+    zh: "向亲友介绍我们，并把截图等证明发给我们，检查费就从₱1,500降到₱1,000。",
   },
   "Buying or installing": { fil: "Pagbili o pag-install", ko: "구매 또는 설치", ja: "購入・取り付け", zh: "购买或安装" },
   "New units and installations need a down payment.": {
@@ -451,6 +458,16 @@ const CHAT_TEXT = {
     zh: "请关闭空调的断路器，在检查之前不要再打开。",
   },
   // Lines about money and contacts: these never go to the public translator (OURS_ONLY in bot.js).
+  "The ₱1,500 check-up is for regular aircons. VRF and chilled-water systems cost more, so we quote them.": {
+    ko: "₱1,500 점검은 일반 에어컨 기준입니다. VRF와 칠러(냉수식) 시스템은 비용이 더 들어 별도로 견적을 드립니다.",
+    ja: "₱1,500の点検は一般的なエアコンの料金です。VRFやチラー（冷水式）システムは費用が高くなるため、個別にお見積もりします。",
+    zh: "₱1,500的检查费适用于普通空调。VRF和冷水机组系统费用更高，我们会单独报价。",
+  },
+  "Tell your friends and family about us and send us proof, like a screenshot. Your check-up is then ₱1,000 instead of ₱1,500.": {
+    ko: "친구와 가족에게 저희를 소개하고 스크린샷 등 증빙을 보내 주세요. 그러면 점검비가 ₱1,500 대신 ₱1,000입니다.",
+    ja: "ご友人やご家族に私たちを紹介し、スクリーンショットなどの証明をお送りください。点検料が₱1,500ではなく₱1,000になります。",
+    zh: "向亲友介绍我们，并把截图等证明发给我们，检查费就从₱1,500降到₱1,000。",
+  },
   "A check-up is ₱1,500. We look at the unit, then tell you what is wrong and what the repair costs. If you go ahead, we take the ₱1,500 off the bill.": {
     ko: "점검 비용은 ₱1,500입니다. 기기를 살펴본 뒤 고장 내용과 수리 비용을 알려 드립니다. 수리를 진행하시면 청구 금액에서 ₱1,500을 빼 드립니다.",
     ja: "点検は₱1,500です。エアコンを確認したうえで、不具合の箇所と修理費用をお知らせします。修理をご依頼いただく場合は、請求額から₱1,500を差し引きます。",
@@ -498,6 +515,7 @@ const CHAT_TEXT = {
     zh: "我们会找出故障，并根据看到的损坏情况报出维修价格。维修先从₱1,500的检查开始；如果您决定维修，这笔费用会从账单中扣除。",
   },
   // Every other line of the chat: Korean, Japanese and Chinese never go to the public translator.
+  "Tell us about the system and we will send you a quote.": { ko: "시스템에 대해 알려 주시면 견적을 보내 드리겠습니다.", ja: "システムについて教えていただければ、お見積もりをお送りします。", zh: "请告诉我们系统的情况，我们会给您发送报价。" },
   "Sorry, we do not service York. We work on most other brands.": {
     ko: "죄송합니다. York 제품은 서비스하지 않습니다. 그 밖의 대부분의 브랜드는 작업해 드립니다.",
     ja: "申し訳ございません。York製品には対応しておりません。その他のほとんどのメーカーには対応しております。",
@@ -540,7 +558,6 @@ const CHAT_TEXT = {
     ja: "私は人間ではなく、自動応答のサポートです。よくあるご質問にお答えしたり、依頼フォームをお客様に代わって入力したりできます。",
     zh: "我是自动回复助手，不是真人。我可以回答常见问题，并为您填写请求表单。",
   },
-  "We give a discount when there are several units in one visit.": { ko: "한 번 방문에 여러 대를 작업하면 할인해 드립니다.", ja: "1回の訪問で複数台の場合は割引いたします。", zh: "一次上门处理多台时，我们提供折扣。" },
   "Every job is quoted, so we have no fixed price list. Tell us about the unit and we will send you a quote.": {
     ko: "모든 작업에 견적을 드리므로 정해진 가격표는 없습니다. 기기에 대해 알려 주시면 견적을 보내 드리겠습니다.",
     ja: "すべての作業はお見積もりとなるため、決まった料金表はありません。エアコンについて教えていただければ、お見積もりをお送りします。",
@@ -614,10 +631,10 @@ const CHAT_TEXT = {
     ja: "こんにちは！エアコンの症状を教えていただくか、サービス・料金・訪問についてお気軽にご質問ください。",
     zh: "您好！请告诉我您的空调出现了什么情况，或者咨询我们的服务、费用或上门事宜。",
   },
-  "The price of a cleaning depends on the type of aircon. Tell us the type and how many units, and we will send you a quote. We give a discount when there are several units in one visit.": {
-    ko: "청소 요금은 에어컨 종류에 따라 다릅니다. 종류와 대수를 알려 주시면 견적을 보내 드리겠습니다. 한 번 방문에 여러 대를 작업하면 할인해 드립니다.",
-    ja: "クリーニングの料金はエアコンのタイプによって異なります。タイプと台数を教えていただければ、お見積もりをお送りします。1回の訪問で複数台の場合は割引いたします。",
-    zh: "清洗价格取决于空调机型。请告诉我们机型和台数，我们会把报价发给您。一次上门处理多台时，我们提供折扣。",
+  "The price of a cleaning depends on the type of aircon. Tell us the type and how many units, and we will send you a quote.": {
+    ko: "청소 요금은 에어컨 종류에 따라 다릅니다. 종류와 대수를 알려 주시면 견적을 보내 드리겠습니다.",
+    ja: "クリーニングの料金はエアコンのタイプによって異なります。タイプと台数を教えていただければ、お見積もりをお送りします。",
+    zh: "清洗价格取决于空调机型。请告诉我们机型和台数，我们会把报价发给您。",
   },
   "Got it. Tap the button below and I will fill that in for you.": { ko: "알겠습니다. 아래 버튼을 누르시면 제가 대신 입력해 드리겠습니다.", ja: "承知しました。下のボタンをタップしていただければ、こちらで入力いたします。", zh: "好的。请点击下方按钮，我会为您填好。" },
   "Great! Tap the button below to open the form.": { ko: "좋습니다! 아래 버튼을 눌러 양식을 열어 주세요.", ja: "かしこまりました！下のボタンをタップしてフォームを開いてください。", zh: "太好了！请点击下方按钮打开表单。" },
