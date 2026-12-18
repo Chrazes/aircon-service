@@ -160,10 +160,11 @@ async function translate(text, from, to) {
   } catch {} // offline, too slow or over the day's limit: the bot carries on in English
   return null;
 }
-// An answer, translated line by line (the translator only takes short texts). Contact details, and lines it cannot translate, stay as they are.
+// An answer, translated line by line (the translator only takes short texts). Korean, Japanese and Chinese get our own text, never the translator's.
+// Contact details, and lines it cannot translate, stay as they are.
 const translateAnswer = async (text, to) => (await Promise.all(text.split("\n").map(async line => {
-  const ours = CHAT_TEXT[line]?.[to.slice(0, 2)];
-  if (ours || OURS_ONLY.test(line)) return ours || line;
+  const ours = ownText(line, to.slice(0, 2), bot.ctx.known.city);
+  if (ours || OURS_ONLY.test(line) || /^(ko|ja|zh)/.test(to)) return ours || line;
   const shown = !bot.contactText.split("\n").includes(line) && (await translate(line, "en", to))?.text;
   return shown && safeTranslation(line, shown) && readable(shown, to, line) ? shown : line;
 }))).join("\n");

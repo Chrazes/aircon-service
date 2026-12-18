@@ -28,7 +28,8 @@ const SPELLED = /(?:[〇零幺一二三四五六七八九两兩壹贰貳叁參�
 const OURS_ONLY = /₱|gcash|bank|\bpay|reach us/i; // lines about money or contacts: our own translation (CHAT_TEXT in lang.js) or English, never the public translator's
 // Payment, bank and chat-app words. A translated line whose English has no money words may not have them: a planted line could tell visitors to pay
 // an agent in cash. Words that honest translations of our lines use are left out: 定金 (in 固定金额, a flat price), 예약금 (in 예약금액), 라인 and ライン (online).
-// shortcut: a word list, so other wording or a word spelled apart still gets through; serving our own ko/ja/zh for every chat line would close that.
+// shortcut: a word list, so other wording or a word spelled apart still gets through, in the languages the translator still serves (Korean, Japanese and
+// Chinese have our own text for every line, CHAT_TEXT in lang.js). Our own text for another language would close it there.
 const PAYMENT = new RegExp([
   /결제|송금|입금|이체|지불|계좌|통장|은행|현금|선금|선불|보증금|수수료|카톡|카카오|위챗|텔레그램|왓츠앱|알리페이|큐알|대리인|에이전트/, // Korean
   /振込|振り込|払込|払い込|振替|送金|入金|現金|口座|支払|しはらい|ふりこみ|前金|手付金|保証金|デポジット|手数料|銀行|代理|エージェント|カカオ|ウィーチャット|テレグラム|ワッツアップ|アリペイ|ペイペイ/, // Japanese
@@ -182,7 +183,7 @@ function makeBot(C) {
   }
   const sorry = () => ({ text: L("Sorry, I do not know that one. I can help with aircon problems, our services, costs and visits.\n", "Pasensya na po, hindi ko alam ang sagot diyan. Pwede po akong tumulong sa problema ng aircon, sa services, presyo at visit.\n") + L(...reachUs) });
 
-  return { ctx, reply, sorry, contactText };
+  return { ctx, reply, sorry, contactText, ANSWERS };
 }
 
 if (typeof module !== "undefined") module.exports = { makeBot, safeTranslation, OURS_ONLY };

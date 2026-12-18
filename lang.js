@@ -434,7 +434,8 @@ const TEXT = {
 
 // ---- the chat asks for the visitor's language, and can switch the website ----
 
-// The chat's answers about a problem, in our own words. Its other answers go through the online translator. The Taglish ones are in bot.js.
+// The chat's answers in our own Korean, Japanese and Chinese: visitors in those languages never get the online translator's wording, which a stranger
+// could plant. Other languages still go through the translator. The Taglish answers are in bot.js.
 const CHAT_TEXT = {
   "This is a common issue.": { ko: "자주 발생하는 문제입니다.", ja: "よくある症状です。", zh: "这是常见的问题。" },
   "This is an uncommon issue.": { ko: "흔하지 않은 문제입니다.", ja: "あまり多くない症状です。", zh: "这是不太常见的问题。" },
@@ -496,7 +497,145 @@ const CHAT_TEXT = {
     ja: "故障箇所を確認し、損傷の状態をもとに修理のお見積もりをお出しします。まず₱1,500の点検から始め、修理をご依頼いただく場合はその分を請求額から差し引きます。",
     zh: "我们会找出故障，并根据看到的损坏情况报出维修价格。维修先从₱1,500的检查开始；如果您决定维修，这笔费用会从账单中扣除。",
   },
+  // Every other line of the chat: Korean, Japanese and Chinese never go to the public translator.
+  "Sorry, we do not service York. We work on most other brands.": {
+    ko: "죄송합니다. York 제품은 서비스하지 않습니다. 그 밖의 대부분의 브랜드는 작업해 드립니다.",
+    ja: "申し訳ございません。York製品には対応しておりません。その他のほとんどのメーカーには対応しております。",
+    zh: "抱歉，我们不为York提供服务。其他大多数品牌我们都可以服务。",
+  },
+  "We only work on aircons. For anything else, please ask us directly.": { ko: "저희는 에어컨만 취급합니다. 그 밖의 문의는 저희에게 직접 해 주세요.", ja: "当店はエアコンのみを扱っております。その他のことは、直接お問い合わせください。", zh: "我们只提供空调服务。其他事项请直接咨询我们。" },
+  "Sorry, we only work in Metro Manila.": { ko: "죄송합니다. 저희는 메트로 마닐라에서만 작업합니다.", ja: "申し訳ございません。当店の対応エリアはマニラ首都圏のみです。", zh: "抱歉，我们只在马尼拉大都会提供服务。" },
+  "This chat cannot see your request. Please send us a message with the form on this page. We will get back to you.": {
+    ko: "이 채팅에서는 고객님의 요청을 확인할 수 없습니다. 이 페이지의 양식으로 메시지를 보내 주세요. 저희가 다시 연락드리겠습니다.",
+    ja: "このチャットではお客様のご依頼を確認できません。このページのフォームからメッセージをお送りください。折り返しご連絡いたします。",
+    zh: "此聊天窗口无法查看您的请求。请通过本页面的表单给我们留言，我们会回复您。",
+  },
+  "Units we sell carry the manufacturer's factory warranty. For any other warranty question, please ask us directly.": {
+    ko: "저희가 판매하는 기기에는 제조사 보증이 적용됩니다. 그 밖의 보증 관련 문의는 저희에게 직접 해 주세요.",
+    ja: "当店で販売するエアコンにはメーカー保証が付いています。その他の保証に関するご質問は、直接お問い合わせください。",
+    zh: "我们出售的空调享有原厂保修。其他保修问题请直接咨询我们。",
+  },
+  "Please ask us about that one directly, and tell us the brand and the type.": {
+    ko: "그 부분은 저희에게 직접 문의해 주시고, 브랜드와 종류를 알려 주세요.",
+    ja: "その件は直接お問い合わせいただき、メーカーとタイプをお知らせください。",
+    zh: "这个问题请直接咨询我们，并告诉我们品牌和机型。",
+  },
+  "Please send us a message with the form on this page. We will get back to you.": {
+    ko: "이 페이지의 양식으로 메시지를 보내 주세요. 저희가 다시 연락드리겠습니다.",
+    ja: "このページのフォームからメッセージをお送りください。折り返しご連絡いたします。",
+    zh: "请通过本页面的表单给我们留言，我们会回复您。",
+  },
+  "That depends on the unit and the job. Please ask us when we confirm your schedule.": {
+    ko: "기기와 작업 내용에 따라 다릅니다. 일정을 확인할 때 저희에게 문의해 주세요.",
+    ja: "エアコンと作業内容によって異なります。日程を確認する際にお問い合わせください。",
+    zh: "这取决于空调和具体的工作内容。请在我们与您确认时间时询问我们。",
+  },
+  "We sell new units. For used or old units, please ask us directly.": {
+    ko: "저희는 새 기기를 판매합니다. 중고 또는 오래된 기기는 저희에게 직접 문의해 주세요.",
+    ja: "当店では新品のエアコンを販売しております。中古品や古いエアコンについては、直接お問い合わせください。",
+    zh: "我们出售全新空调。二手或旧空调的问题，请直接咨询我们。",
+  },
+  "I am an auto-reply helper, not a person. I can answer common questions and fill in the request form for you.": {
+    ko: "저는 사람이 아닌 자동 응답 도우미입니다. 자주 묻는 질문에 답하고, 요청 양식을 대신 작성해 드릴 수 있습니다.",
+    ja: "私は人間ではなく、自動応答のサポートです。よくあるご質問にお答えしたり、依頼フォームをお客様に代わって入力したりできます。",
+    zh: "我是自动回复助手，不是真人。我可以回答常见问题，并为您填写请求表单。",
+  },
+  "We give a discount when there are several units in one visit.": { ko: "한 번 방문에 여러 대를 작업하면 할인해 드립니다.", ja: "1回の訪問で複数台の場合は割引いたします。", zh: "一次上门处理多台时，我们提供折扣。" },
+  "Every job is quoted, so we have no fixed price list. Tell us about the unit and we will send you a quote.": {
+    ko: "모든 작업에 견적을 드리므로 정해진 가격표는 없습니다. 기기에 대해 알려 주시면 견적을 보내 드리겠습니다.",
+    ja: "すべての作業はお見積もりとなるため、決まった料金表はありません。エアコンについて教えていただければ、お見積もりをお送りします。",
+    zh: "每项服务都会单独报价，所以我们没有固定的价目表。请告诉我们空调的情况，我们会把报价发给您。",
+  },
+  "It depends on how many hours it runs and how dusty the place is. Ask us and we will suggest a schedule for your unit.": {
+    ko: "기기를 몇 시간 사용하는지, 장소에 먼지가 얼마나 많은지에 따라 다릅니다. 문의해 주시면 고객님 기기에 맞는 일정을 제안해 드리겠습니다.",
+    ja: "運転時間の長さと、設置場所のほこりの多さによって異なります。お問い合わせいただければ、お客様のエアコンに合ったスケジュールをご提案します。",
+    zh: "这取决于空调的运行时长以及所在环境的灰尘程度。欢迎咨询，我们会为您的空调建议合适的时间安排。",
+  },
+  "We do freon recharges. Every job is quoted: tell us the type of aircon and we will send you a quote.": {
+    ko: "프레온 충전 작업을 해 드립니다. 모든 작업에 견적을 드립니다. 에어컨 종류를 알려 주시면 견적을 보내 드리겠습니다.",
+    ja: "フロンガスの充填を行っております。すべての作業はお見積もりとなります。エアコンのタイプを教えていただければ、お見積もりをお送りします。",
+    zh: "我们提供加氟服务。每项服务都会单独报价：请告诉我们空调机型，我们会把报价发给您。",
+  },
+  "We take the unit down and set it up again in another room or at a new address in Metro Manila.": {
+    ko: "기기를 분리하여 다른 방이나 메트로 마닐라 내 새 주소지에 다시 설치해 드립니다.",
+    ja: "エアコンを取り外し、別のお部屋やマニラ首都圏内の新しいご住所に再度取り付けます。",
+    zh: "我们会把空调拆下，重新安装到另一个房间，或您在马尼拉大都会的新地址。",
+  },
+  "Maintenance contracts are scheduled cleaning and checks for homes, shops and buildings with several units.": {
+    ko: "유지보수 계약은 여러 대를 사용하는 가정, 매장, 건물을 위한 정기 청소 및 점검입니다.",
+    ja: "保守契約は、複数台をお使いのご家庭・店舗・ビル向けの定期クリーニングと点検です。",
+    zh: "维护保养合约为拥有多台空调的家庭、店铺和楼宇提供定期清洗和检查。",
+  },
+  "We wash the filters, coils and blower, and flush the drain line so water runs out. The price depends on the type of aircon.": {
+    ko: "필터, 코일, 송풍팬을 세척하고, 물이 잘 빠지도록 배수관 내부를 물로 세척합니다. 가격은 에어컨 종류에 따라 다릅니다.",
+    ja: "フィルター、コイル、送風ファンを洗浄し、水がきちんと流れるようドレン管を洗い流します。料金はエアコンのタイプによって異なります。",
+    zh: "我们会清洗过滤网、盘管和风扇，并冲洗排水管，让水能顺利排出。价格取决于空调机型。",
+  },
+  "The right horsepower depends on the size of the room, how much sun it gets and how many people use it. Put that in the form and we will suggest a size.": {
+    ko: "알맞은 마력은 방 크기, 햇빛이 드는 정도, 사용하는 인원수에 따라 다릅니다. 양식에 이 내용을 적어 주시면 알맞은 용량을 제안해 드리겠습니다.",
+    ja: "適切な馬力は、お部屋の広さ、日当たり、使用する人数によって異なります。フォームにご記入いただければ、適したサイズをご提案します。",
+    zh: "合适的匹数取决于房间大小、日照多少以及使用人数。请在表单中填写这些信息，我们会为您建议合适的匹数。",
+  },
+  "We come to you, anywhere in Metro Manila.": { ko: "메트로 마닐라 어디든 직접 방문해 드립니다.", ja: "マニラ首都圏内であれば、どこでもお伺いします。", zh: "马尼拉大都会范围内，我们都可以上门服务。" },
+  "Ask for a visit with the form: pick the day you want, and morning, afternoon or any time. We confirm the schedule with you first.": {
+    ko: "양식으로 방문을 요청해 주세요. 원하시는 날짜와 함께 오전, 오후, 시간 무관 중 하나를 선택해 주시면 됩니다. 일정은 먼저 고객님과 확인합니다.",
+    ja: "フォームから訪問をご依頼ください。ご希望の日と、午前・午後・時間指定なしのいずれかをお選びください。日程は事前にお客様と確認します。",
+    zh: "请通过表单预约上门：选择您希望的日期，以及上午、下午或任意时间。我们会先与您确认时间。",
+  },
+  "We work anywhere in Metro Manila.": { ko: "메트로 마닐라 어디에서든 작업합니다.", ja: "マニラ首都圏内であれば、どこでも対応いたします。", zh: "马尼拉大都会范围内我们都提供服务。" },
+  "We work on most brands, except York. Put the brand in the form and we will confirm.": {
+    ko: "York를 제외한 대부분의 브랜드를 취급합니다. 양식에 브랜드를 적어 주시면 확인해 드리겠습니다.",
+    ja: "York以外のほとんどのメーカーに対応しております。フォームにメーカーをご記入いただければ、確認いたします。",
+    zh: "除York外，我们为大多数品牌提供服务。请在表单中填写品牌，我们会为您确认。",
+  },
+  "We handle window, split, inverter, cassette, floor-mounted and ducted aircons.": {
+    ko: "창문형, 벽걸이형, 인버터형, 천장 카세트형, 스탠드형, 덕트형 에어컨을 취급합니다.",
+    ja: "窓用、壁掛け形、インバーター、天井カセット形、床置形、ダクト形のエアコンに対応しております。",
+    zh: "我们服务的空调机型有：窗式、壁挂式、变频、天花式、立柜式和风管式。",
+  },
+  "We do:": { ko: "저희는 다음 서비스를 제공합니다:", ja: "当店では次のサービスを提供しております：", zh: "我们提供以下服务：" },
+  "• Cleaning": { ko: "• 청소", ja: "• クリーニング", zh: "• 清洗" },
+  "• Repair and check-ups": { ko: "• 수리 및 점검", ja: "• 修理・点検", zh: "• 维修和检查" },
+  "• Freon recharge": { ko: "• 프레온 충전", ja: "• フロンガスの充填", zh: "• 加氟" },
+  "• Installation": { ko: "• 설치", ja: "• 取り付け", zh: "• 安装" },
+  "• Dismantling and relocation": { ko: "• 분리 및 이전 설치", ja: "• 取り外し・移設", zh: "• 拆机和移机" },
+  "• Maintenance contracts": { ko: "• 유지보수 계약", ja: "• 保守契約", zh: "• 维护保养合约" },
+  "• New units for sale": { ko: "• 새 기기 판매", ja: "• 新品エアコンの販売", zh: "• 全新空调销售" },
+  "We work on aircons in homes and businesses, anywhere in Metro Manila.": { ko: "메트로 마닐라 어디든 가정과 사업장의 에어컨 서비스를 제공합니다.", ja: "マニラ首都圏内であればどこでも、ご家庭・事業所のエアコンに対応いたします。", zh: "我们为马尼拉大都会各地的家庭和企业提供空调服务。" },
+  "Use the form on this page: pick the service and the type of aircon, and tell us what is wrong. We will get back to you with a quote.": {
+    ko: "이 페이지의 양식을 이용해 주세요. 서비스와 에어컨 종류를 선택하고 어떤 문제가 있는지 알려 주세요. 견적과 함께 다시 연락드리겠습니다.",
+    ja: "このページのフォームをご利用ください。サービスとエアコンのタイプを選び、どのような不具合かをお知らせください。お見積もりとあわせて折り返しご連絡いたします。",
+    zh: "请使用本页面的表单：选择服务和空调机型，并告诉我们出了什么问题。我们会回复您并附上报价。",
+  },
+  "Okay! I am here if you need anything else.": { ko: "알겠습니다! 더 필요하신 것이 있으면 언제든 말씀해 주세요.", ja: "承知しました！ほかにご用があれば、いつでもお声がけください。", zh: "好的！如果您还需要什么，随时找我。" },
+  "You're welcome! Anything else?": { ko: "별말씀을요! 더 궁금하신 점이 있으신가요?", ja: "お役に立ててうれしいです！ほかに何かございますか？", zh: "不客气！还有其他需要帮忙的吗？" },
+  "Hello! Tell me what your aircon is doing, or ask about our services, costs or a visit.": {
+    ko: "안녕하세요! 에어컨 상태를 알려 주시거나, 저희 서비스, 비용, 방문에 대해 물어보세요.",
+    ja: "こんにちは！エアコンの症状を教えていただくか、サービス・料金・訪問についてお気軽にご質問ください。",
+    zh: "您好！请告诉我您的空调出现了什么情况，或者咨询我们的服务、费用或上门事宜。",
+  },
+  "The price of a cleaning depends on the type of aircon. Tell us the type and how many units, and we will send you a quote. We give a discount when there are several units in one visit.": {
+    ko: "청소 요금은 에어컨 종류에 따라 다릅니다. 종류와 대수를 알려 주시면 견적을 보내 드리겠습니다. 한 번 방문에 여러 대를 작업하면 할인해 드립니다.",
+    ja: "クリーニングの料金はエアコンのタイプによって異なります。タイプと台数を教えていただければ、お見積もりをお送りします。1回の訪問で複数台の場合は割引いたします。",
+    zh: "清洗价格取决于空调机型。请告诉我们机型和台数，我们会把报价发给您。一次上门处理多台时，我们提供折扣。",
+  },
+  "Got it. Tap the button below and I will fill that in for you.": { ko: "알겠습니다. 아래 버튼을 누르시면 제가 대신 입력해 드리겠습니다.", ja: "承知しました。下のボタンをタップしていただければ、こちらで入力いたします。", zh: "好的。请点击下方按钮，我会为您填好。" },
+  "Great! Tap the button below to open the form.": { ko: "좋습니다! 아래 버튼을 눌러 양식을 열어 주세요.", ja: "かしこまりました！下のボタンをタップしてフォームを開いてください。", zh: "太好了！请点击下方按钮打开表单。" },
+  "Okay! What can I help you with?": { ko: "알겠습니다! 무엇을 도와드릴까요?", ja: "承知しました！どのようなご用件でしょうか？", zh: "好的！请问有什么可以帮您？" },
+  "Sorry, I do not know that one. I can help with aircon problems, our services, costs and visits.": {
+    ko: "죄송합니다. 그 내용은 잘 모르겠습니다. 에어컨 문제, 저희 서비스, 비용, 방문에 대해 도와드릴 수 있습니다.",
+    ja: "申し訳ございません。その件はわかりかねます。エアコンのトラブル、当店のサービス、料金、訪問についてご案内できます。",
+    zh: "抱歉，这个问题我不太清楚。我可以为您解答空调问题，以及介绍我们的服务、费用和上门事宜。",
+  },
+  "Yes, we work in {city}.": { ko: "네, {city} 지역에서 작업합니다.", ja: "はい、{city}にも対応しております。", zh: "是的，我们在{city}提供服务。" },
+  "This chat cannot see your request. You can reach us here:": {
+    ko: "이 채팅에서는 고객님의 요청을 확인할 수 없습니다. 아래 연락처로 문의해 주세요:",
+    ja: "このチャットではお客様のご依頼を確認できません。こちらからご連絡いただけます：",
+    zh: "此聊天窗口无法查看您的请求。您可以通过以下方式联系我们：",
+  },
 };
+// Our own text for a line of the chat in code (ko, ja or zh), or undefined. city: the city the chat knows, so "Yes, we work in Makati." is "Yes, we work in {city}.".
+const ownText = (line, code, city) => CHAT_TEXT[line]?.[code] || city && CHAT_TEXT[line.replace(city, "{city}")]?.[code]?.replace("{city}", city);
 
 const ASK_LANGUAGE = { en: "What is your language?", fil: "Anong wika po ang gusto ninyo?", ko: "어떤 언어를 사용하시나요?", ja: "ご希望の言語は何ですか？", zh: "您使用哪种语言？" };
 
@@ -551,4 +690,4 @@ const LETTERS = { ko: /\p{Script=Hangul}/u, ja: /[\p{Script=Hiragana}\p{Script=K
 const readable = (text, to, english = "") => !LETTERS[to.slice(0, 2)] || LETTERS[to.slice(0, 2)].test(text)
   && (text.normalize("NFKC").match(/\p{Script=Latin}+/gu) || []).every(word => english.toLowerCase().includes(word.toLowerCase()));
 
-if (typeof module !== "undefined") module.exports = { LANGUAGES, TEXT, ASK_LANGUAGE, LANGUAGE_NAMES, languageAsked, writtenIn, readable, CHAT_TEXT }; // lets test.js check the translations
+if (typeof module !== "undefined") module.exports = { LANGUAGES, TEXT, ASK_LANGUAGE, LANGUAGE_NAMES, languageAsked, writtenIn, readable, CHAT_TEXT, ownText }; // lets test.js check the translations

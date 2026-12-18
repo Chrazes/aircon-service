@@ -1,7 +1,7 @@
 // Run "node test.js" before every upload. It also lists what is still missing before the site can go live.
 const assert = require("node:assert"), fs = require("node:fs");
 const CONFIG = require("./config.js"), S = require("./backend/booking-script.js");
-const { LANGUAGES, TEXT, ASK_LANGUAGE, LANGUAGE_NAMES, languageAsked, writtenIn, readable, CHAT_TEXT } = require("./lang.js"), { makeBot, safeTranslation, OURS_ONLY } = require("./bot.js");
+const { LANGUAGES, TEXT, ASK_LANGUAGE, LANGUAGE_NAMES, languageAsked, writtenIn, readable, ownText } = require("./lang.js"), { makeBot, safeTranslation } = require("./bot.js");
 const html = fs.readFileSync("index.html", "utf8");
 
 // The website and the Google script must offer the same choices.
@@ -82,7 +82,6 @@ assert(chat("hindi po lumalamig aircon namin", true).text.includes("Common po an
 // About a problem it only says how common it is and to book a check-up, never what may be causing it.
 for (const message of ["there is a burning smell", "the breaker keeps tripping", "it smells bad", "low on freon", "why is water leaking", "not cold", "noisy", "it won't turn on", "high electric bill", "what is the cause", "is it the filter?"]) for (const fil of [false, true]) {
   const { text, ask } = chat(message, fil);
-  if (!fil) for (const line of text.split("\n")) for (const code of ["ko", "ja", "zh"]) assert(readable(CHAT_TEXT[line]?.[code] || "", code), `lang.js has no ${code} for the chat's: ${line}`);
   assert(/check-up|ma-check/.test(text) && ask.kind === "visit", `no check-up offered for: ${message}`);
   assert(!/filter|coil|drain|leak|panel|blower|motor|wiring|remote|board|dirty|marumi|barado|cleaning/i.test(text), `a cause in the answer to: ${message}`);
 }
@@ -120,9 +119,21 @@ for (const [english, translated, good] of [[priceLine, "订金请付现金给我
   ["You can pay by GCash.", "可以用GCash付款。", true]])
   assert.strictEqual(safeTranslation(english, translated), good, translated);
 for (const message of ["do you sell remotes", "what refrigerant do you use", "inverter power consumption"]) assert(!/issue/.test(chat(message).text || ""), `a problem answer to: ${message}`);
-// Lines about money or contacts never go through the public translator, so each has our own Korean, Japanese and Chinese, with the same numbers.
-for (const [, literal] of fs.readFileSync("bot.js", "utf8").matchAll(/"((?:[^"\\]|\\.)*)"/g)) for (const line of literal.split("\\n"))
-  if (OURS_ONLY.test(line) && !/\bpo\b/.test(line)) for (const code of ["ko", "ja", "zh"]) assert(CHAT_TEXT[line]?.[code] && safeTranslation(line, CHAT_TEXT[line][code]), `lang.js has no safe ${code} for the chat's: ${line}`);
+// Korean, Japanese and Chinese never go through the public translator, so every line the chat can say has our own, with the same numbers.
+for (const C of [CONFIG, { ...CONFIG, phone: "0917 000 0000" }]) {
+  const said = [], contacts = makeBot(C).contactText.split("\n"), add = (text, city) => said.push(...text.split("\n").filter(line => !contacts.includes(line)).map(line => [line, city]));
+  for (const [, answer] of makeBot(C).ANSWERS) add((typeof answer === "function" ? answer() : answer)[0]);
+  for (const messages of [["how much is cleaning"], ["3 units", "yes"], ["yes"], ["zzz"], ...C.cities.map(city => [`do you service ${city}`])]) {
+    const bot = makeBot(C);
+    for (const message of messages) add((bot.reply(message) || bot.sorry()).text, bot.ctx.known.city);
+  }
+  assert(said.length > 80);
+  for (const [line, city] of said) for (const code of ["ko", "ja", "zh"]) {
+    const ours = ownText(line, code, city);
+    assert(ours && safeTranslation(line, ours) && readable(ours, code, line), `lang.js has no safe ${code} for the chat's: ${line} (${ours})`);
+  }
+}
+assert(fs.readFileSync("app.js", "utf8").includes("if (ours || OURS_ONLY.test(line) || /^(ko|ja|zh)/.test(to)) return ours || line;"), "app.js sends Korean, Japanese or Chinese to the public translator");
 
 const today = "2026-12-18";
 const quote = { kind: "quote", service: "Cleaning", type: "Split", brand: "", hp: "1 HP", units: "2", problem: "", city: "Makati", name: "Ana Dela Cruz", mobile: "0917 000 0000", email: "" };
